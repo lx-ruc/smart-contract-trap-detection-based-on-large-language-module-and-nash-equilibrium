@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Structure</title>
+    <script src="https://d3js.org/d3.v5.min.js"></script>
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="https://unpkg.com/element-ui/lib/theme-chalk/index.css">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #header {
+            padding: 1px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        #tree-container {
+            flex: 1 1 auto;
+            position: relative;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            flex: 0 0 auto;
+        }
+
+        .node g {
+            fill: #fff;
+            stroke: steelblue;
+            stroke-width: 1.5px;
+        }
+
+        .node text {
+            font: 14px sans-serif;
+            pointer-events: none;
+        }
+
+        .link {
+            fill: none;
+            stroke: #ccc;
+            stroke-width: 5px;
+        }
+
+        .footer {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- import Vue before Element -->
+    <script src="https://unpkg.com/vue@2/dist/vue.js"></script>
+    <!-- import JavaScript -->
+    <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+
+    <div id="header">
+        <h1>Tree Structure</h1>
+    </div>
+
+    <div id="tree-container">
+        <svg id="tree-svg"></svg>
+    </div>
+
+    <div class="footer">
+        <div id="tree-properties"></div>
+    </div>
+
+    <script>
+        // 获取树结构数据
+        fetch("/get_tree_data")
+            .then(response => response.json())
+            .then(treeData => {
+                // 设置画布的尺寸
+                var margin = { top: 20, right: 120, bottom: 20, left: 120 };
+                var width = document.getElementById("tree-container").clientWidth - margin.left - margin.right;
+                var height = document.getElementById("tree-container").clientHeight - margin.top - margin.bottom;
+
+                // 获取树结构数据
+                var tree_height = treeData.tree_data.depth;
+                var tree_width = treeData.tree_data.width;
+                var tree_total_node_num = treeData.tree_data.total_node_num;
+
+
+                var maxTextWidth = 0;
+                var maxTextHeight = 0;
+                var commitments_num = JSON.parse(treeData.tree_data.name).length;
+                var col = Math.ceil(commitments_num/10)
+                var row = 10
+                if (commitments_num < 10){
+                    row = commitments_num
+                }
+
+                
+
+                const svg = d3.select("#tree-svg")
+                    .attr("width", width + margin.right + margin.left)
+                    .attr("height", height + margin.top + margin.bottom);
+
+                const g = svg.append("g")
+                    .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+
+                svg.call(d3.zoom().on("zoom", function(event) {
+                    g.attr("transform", d3.event.transform);
+                }));
+                
+                
+
+                const root = d3.hierarchy(treeData.tree_data, d => d.children);
+
+                root.each(function(d) {
+                    var data = d.data.name;
+                    var textDimensions = getTextDimensions(data);
+                    maxTextWidth = Math.max(maxTextWidth, textDimensions.width);
+                    maxTextHeight = Math.max(maxTextHeight, textDimensions.height);
+                });
+
+                height = height + tree_width * maxTextWidth * commitments_num*2;
+                width = width + tree_height * maxTextHeight;
+                const treeLayout = d3.tree().size([height, width]);
+                treeLayout(root);
+
+                // Links
+                g.selectAll(".link")
+                    .data(root.links())
+                    .enter().append("path")
+                    .attr("class", "link")
+                    .attr("d", d3.linkHorizontal()
+                        .x(d => d.y)
+                        .y(d => d.x));
+
+                // Nodes
+                const node = g.selectAll(".node")
+                    .data(root.descendants())
+                    .enter().append("g")
+                    .attr("class", "node")
+                    .attr("transform", d => "translate(" + d.y + "," + d.x + ")");
+
+                
+                
+                 // Create a group for links
+                var linkGroup = svg.append("g").attr("class", "links");
+
+                // Create a group for text
+                var textGroup = svg.append("g").attr("class", "texts");
+
+                // 连线的样式
+                var link = linkGroup.selectAll(".link")
+                .data(root.links())
+                .enter().append("g")
+                .attr("class", "link");
+
+                
+
+                function getTextDimensions(textArray) {
+                    // Create a hidden text element to measure text dimensions
+                    var textElement = d3.select("body").append("svg").append("text")
+                        .selectAll("tspan")
+                        .data(textArray)
+                        .enter().append("tspan")
+                        .text(function(d) { return d; })
+                        .attr("dy", "1em");
+
+                    var bbox = textElement.node().getBBox();
+
+                    // Remove the temporary text element
+                    textElement.remove();
+
+                    return { width: bbox.width, height: bbox.height };
+                }
+
+                
+
+                
+
+                // 节点的样式
+                var nodes = svg.selectAll(".node")
+                .data(root.descendants())
+                .enter().append("g")
+                .attr("class", "node")
+                .attr("transform", function(d) {
+                    return "translate(" + (d.x - maxTextWidth / 2) + "," + d.y + ")"; // Adjust x position
+                });
+                
+                // Append a rectangle for each node with border and no fill
+                node.each(function(d) {
+                    var isfinal = true;
+                    var data = d.data.name;
+                    data = JSON.parse(data);
+                    var payoff_data = d.data.data;
+                    var playerValue = d.data.player;
+                    var payoff = d.data.payoff
+                    console.log("playerValue = " + d.data.player)
+                    var itemsPerRow = 10; // 每行显示的小方块数量
+                    var yOffset = -maxTextHeight * 2;
+                    var xOffset = d.children ? 0 : -maxTextWidth / 2;
+
+                    for (var i = 0; i < payoff_data.length; i++) {
+                        // Add a line break if it's the nth item (index n-1)
+                        if (i % itemsPerRow === 0 && i !== 0) {
+                            xOffset += maxTextHeight + 5; // Increase the yOffset for the new line
+                        }
+
+                        d3.select(this).append("rect")
+                            .style("stroke", function() {
+                                
+                                // 根据当前节点的 player 属性设置边框颜色
+                                switch (playerValue) {
+                                    case "player1":
+                                        return "#EB5C58"; // 设置 player1 的边框颜色为红色
+                                    case "player2":
+                                        return "#76AFEB"; // 设置 player2 的边框颜色为蓝色
+                                    // 可以根据需要添加更多的玩家情况
+                                    default:
+                                        return "black"; // 默认情况下设置为黑色
+                                }
+                            })
+                            .style("stroke-width", "3px")
+                            .attr("width", maxTextWidth * 5)
+                            .attr("height", maxTextHeight)
+                            .attr("x", xOffset - maxTextWidth)
+                            .attr("y", yOffset - 10 + (i % itemsPerRow) * maxTextHeight)
+                            .attr("class", "box-and-text")
+                            .style("fill", function() {
+                                // ... (其他设置保持不变)
+                                switch (data[i]) {
+                                    case 1:
+                                        return "#ffffff"; // 1 为白色
+                                    case 2:
+                                        return "#00deff"; // 2 为蓝色
+                                    case 3:
+                                        return "#78f82f"; // 3 为绿色
+                                    case 4:
+                                        return "#ffef00"; // 4 为黄色
+                                    case 5:
+                                        return "#fd445f"; // 5 为红色
+                                    default:
+                                        return "#000000"; // 默认为黑色
+                                }
+                            });
+                
+                        
+                            d3.select(this).append("text")
+                            .attr("x", xOffset + maxTextWidth * 1.5)
+                            .attr("y", yOffset - 10 + (i % itemsPerRow) * maxTextHeight + maxTextHeight / 2)
+                            .attr("class", "box-and-text")
+                            .attr("dy", "0.35em")
+                            .attr("text-anchor", "middle")
+                            .text(data[i])
+                            .style("fill", "black")
+                            .style("font-size", "24px")
+                            .style("font-weight", "bold");
+                    }
+                
+                    if (isfinal) {
+                        var totalPayoff = payoff;
+                        d3.select(this).append("text")
+                            .attr("x", xOffset + maxTextWidth)
+                            .attr("y", yOffset + (row+0.5) * maxTextHeight)
+                            .attr("class", "box-and-text")
+                            .attr("dy", "0.35em")
+                            .attr("text-anchor", "middle")
+                            .text(totalPayoff)
+                            .style("fill", "black")
+                            .style("font-size", "24px")
+                            .style("font-weight", "bold");
+                    }
+                });                
+
+                
+
+
+                // footer展示的数据  
+                d3.select("#tree-properties")
+                    .append("p")
+                    .text("Tree Height: " + tree_height + "  Tree width: " + tree_width + "  Total Node Count: " + tree_total_node_num);
+                })
+            .catch(error => {
+                console.error('Error fetching tree data:', error);
+            });
+    </script>
+</body>
+</html>

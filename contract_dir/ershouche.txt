@@ -1,0 +1,10 @@
+player1;player2;;有行驶证、车辆登记证、购置税凭证、养路费、保险单、营运证,;0 10;0 0
+player1;player2;;无违章,;0 10;0 0
+player1;player2;;车辆不是盗抢、拼装、套牌车辆，不能有抵押、查封或权利纠纷,;0 10;0 0
+player2;player1;1:sat and 2:sat and 3:sat;预交定金（xx）元,;11 12;5 5
+player2;player1;4:sat;车辆产权转让款共（xx）元,;12 13;30 30
+player2;player1;5:sat;交过户费,;14 15;5 5
+player1;player2;4:sat and 5:sat and 6:sat;不得更换机械性能、外观、内饰、随车工具,;16 17;0 0
+player1;player2;4:sat and 5:sat and 6:sat;车辆过户给买家,;17 18;30 50
+player1;player2;1:vio or 2:vio or 3:vio or 7:vio or 8:vio;must(遵守规定),;18 18;20 20
+player2;player1;4:vio or 5:vio or 6:vio;must(遵守规定),;18 18;10 10

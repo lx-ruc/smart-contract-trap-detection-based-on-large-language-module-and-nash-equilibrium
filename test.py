@@ -1,0 +1,18 @@
+from simulation_functions.snapshot_map import *
+# print(2**256)
+# print(0x000000000000000000000000000000000000000000000000000000000000001b)
+# print(0x7000000000000000000000000000000000000000000000000000000000000001)
+# print(0x8fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+
+# 调用allocateTokens函数，给deployer和student分配100个token
+# execute_and_save_snapshot("allocateTokens","0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",["0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266","0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC"],[100,100])
+# 调用transfer函数，从deployer转移10个token到student
+# execute_and_save_snapshot("transfer", "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80","0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",10)
+
+# execute_and_save_snapshot("getReserves", "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80")
+# execute_and_save_snapshot("decimals", "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80")
+# execute_and_save_snapshot("totalSupply", "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80")
+# execute_and_save_snapshot("transfer", "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80","0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",100)
+execute_and_save_snapshot("transfer_test", "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80","0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",2)
+# execute_and_save_snapshot("receive", "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80")
+buy_tokens(msg_sender="0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",private_key="0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",value=1)

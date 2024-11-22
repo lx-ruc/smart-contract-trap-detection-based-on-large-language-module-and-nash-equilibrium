@@ -1,0 +1,15 @@
+player2;player1;;提供广告位地址、规格、数量、租赁期限、租金,;0 0;0 0
+player1;player2;1:sat;支付500押金,;1 1;500 500
+player1;player2;2:sat;保证广告的真实性和合法性,;2 2;0 0
+player1;player2;2:sat;按时缴纳租金,;2 2;1500 1500
+player1;player2;2:sat;发布广告时必须按照按照规定办理相关手续和缴纳相关费用,;2 2;10 0
+player2;player1;2:sat;在合同存续期间，提供广告位给甲方使用,;2 2;2500 1800
+player2;player1;2:sat;不得影响甲方的正常使用和广告效果，不得无故终止合同,;2 2;0 0
+player2;player1;2:sat;维护广告位上广告的完好，如有损坏在三日内告知甲方,;2 2;300 0
+player2;player1;1:sat;出现不可抗力，不负责任何赔偿,;1 1;0 0
+player1;player2;1:sat;出现不可抗力，不负责任何赔偿,;1 1;0 0
+player2;player1;1:sat;合同期满，确保甲方有优先租赁权,;5 5;0 0
+player2;player1;1:vio and 2:sat;must(没有提供约定的广告位给甲方使用，全额退还押金并赔偿甲方),;2 2;800 800
+player1;player2;4:vio;must(没有按时交租金，支付100元违约款（每日）),;3 3;3000 3000
+player2;player1;4:vio;must(没有尽到告知义务，支付100元违约款（每日）),;1 1;3000 3000
+player1;player2;2:vio or 3:vio or 5:vio;没有按约定使用广告位，不得要求乙方退还合同款,;3 3;0 0

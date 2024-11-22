@@ -1,0 +1,4 @@
+deployer;student;pause_require();pause()|;0 1;1 0
+deployer;student;1:sat and unpause_require();unpause()|;1 2;1 0
+deployer;student;2:sat and batchTransfer_require();batchTransfer(transfer_addresses,transfer_value)|;3 4;-4 4
+deployer;student;2:sat and transfer_require();transfer(student,transfer_value)|;4 5;-2 2

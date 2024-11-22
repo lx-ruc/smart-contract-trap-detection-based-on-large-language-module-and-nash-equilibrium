@@ -1,0 +1,5 @@
+player1;player2;;111,;33 34;0 0
+player1;player2;1:sat;222,;34 35;1 2
+player1;player2;1:sat;333,;34 35;2 1
+player1;player2;1:sat;333,;34 35;5 6
+player1;player2;1:sat;333,;34 35;3 3

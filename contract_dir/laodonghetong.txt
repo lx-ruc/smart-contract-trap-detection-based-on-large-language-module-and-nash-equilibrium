@@ -1,0 +1,10 @@
+player1;player2;;说明雇佣情况，雇佣乙方为xxx公司提供劳动服务,;0 0;0 0
+player2;player1;1:sat;同意根据甲方需要，承担xxx岗位,;1 1;0 0
+player1;player2;2:sat;乙方劳务报酬为10元每小时,;2 2;2000 2000
+player2;player1;2:vio;因过失给甲方造成损失需要赔偿,;3 4;300 300
+player2;player1;1:sat and 2:sat;没有社会保险待遇，自己出资缴纳,;4 4;0 100
+player2;player1;1:sat and 2:sat;雇佣期间，住宿自理,;5 5;0 200
+player2;player1;1:sat and 2:sat and 5:sat and 6:sat;完成甲方安排的工作,;6 6;1500 1500
+player2;player1;2:vio or 4:sat or 5:vio or 6:vio or 7:vio;must(无法完成甲方任务、严重失职、离岗超过3日未归，承担责任),;7 7;5000 5000
+player2;player1;2:vio;must(未经甲方同意在合同期间离职应承担违约责任),;8 8;500 500
+player1;player2;2:sat and 3:vio and 7:sat;must(赔偿),;9 10;5000 5000

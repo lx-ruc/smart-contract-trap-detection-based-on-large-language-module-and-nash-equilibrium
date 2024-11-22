@@ -1,0 +1,7 @@
+deployer addLiquidity(addLiquidity_value)
+deployer removeLiquidity()
+deployer extendLiquidityLock(addLiquidity_value)
+deployer transfer(receiver, transfer_value)
+deployer transferFrom(deployer, receiver, transferFrom_value)
+deployer sell(sell_value)
+deployer buy(buy_value)

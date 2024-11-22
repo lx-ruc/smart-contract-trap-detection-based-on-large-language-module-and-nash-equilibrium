@@ -1,0 +1,11 @@
+player1;player2;;甲方同意转让xxx店铺给乙方使用，建筑面积为xxx,;0 10;0 0
+player1;player2;;甲方与房东签订租赁合同，租期到xx年xx月xx日止，租金为xx,;11 12;0 0
+player2;player1;1:sat and 2:sat;乙方同意代替甲方向房东缴纳租金及其他费用,;13 14;0 0
+player1;player2;1:sat;转让后店铺内所有装修、装饰和其他设备归乙方所有,;15 16;0 0
+player2;player1;1:sat and 2:sat and 3:sat and 4:sat;乙方在xx年xx月xx日前一次性向甲方转让xx元,;17 18;20 20
+player1;player2;5:sat;甲方不得向乙方索取其他任何费用,;19 20;0 0
+player1;player2;5:sat;甲方协助乙方在三日内办理过户手续，负责接手前的一切债权和债务,;20 23;35 35
+player2;player1;7:sat;乙方负责过户手续费，负责接手后的一切债权和债务,;23 24;5 5
+player2;player1;5:vio;乙方逾期交付违约金，每日交付转让费的千分之一作为违约金,;18 48;1 1
+player2;player1;9:sat;must(乙方逾期30日未交转让金，甲方可以解除合同，乙方交转让金10%的违约金),;54 54;2 2
+player1;player2;7:vio;must(甲方逾期30日未交付店铺，交转让金10%的违约金),;23 53;2 2

@@ -1,0 +1,10 @@
+player1;player2;;说明培训项目、培训方式、培训收费标准和付费方式,;0 0;0 0
+player2;player1;1:sat;学驾人一次性支付费用2500元,;1 1;2500 2500
+player2;player1;1:sat;学驾人购买意外险,;1 1;150 150
+player1;player2;2:sat;为学驾人办理入学手续、建立培训档案、发放培训教材，安排学驾人参加相关培训并预约考试,;2 2;2000 3500
+player1;player2;1:sat and 2:sat and 4:vio;must(发现培训机构提供的教练车不合格、教练员于管理人员减少培训项目和学识，侵犯学驾人权益的可以拒绝付款),;3 3;3000 3000
+player2;player1;1:sat and 2:sat;不擅自练车,;1 1;0 0
+player2;player1;6:vio;must(违反规定，承担相应责任),;2 2;0 500
+player1;player2;4:sat;确保学驾人的个人信息安全,;3 3;0 0
+player1;player2;8:vio;must(泄露学驾人的个人信息，承担法律责任),;4 4;3000 3000
+player2;player1;1:sat and 2:vio or 1:sat and 3:vio;must(按本次培训费用的20%支付违约金),;2 2;500 500

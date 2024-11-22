@@ -1,0 +1,9 @@
+player2;player1;;规定合同总价5000元，不含外主机配电和税,;0 0;0 0
+player1;player2;1:sat;支付合同价款的20%作为定金,;1 1;1000 1000
+player1;player2;1:sat and 2:sat;运到现场后支付40%,;2 3;2000 2000
+player2;player1;3:sat;乙方安装空调交付给甲方,;3 4;5000 4000
+player1;player2;4:sat;交付并调试后，支付合同价尾款,;4 5;3000 3000
+player1;player2;2:vio or 3:vio or 5:vio;must(甲方不按期交付货款，承担延误工期等责任),;5 6;8500 8500
+player2;player1;5:sat;乙方对所售设备保修18个月,;6 6;2000 1000
+player2;player1;5:sat;24小时内上门服务，紧急情况下12小时内上门服务,;6 6;2000 500
+player2;player1;4:vio or 7:vio or 8:vio;must(赔偿未交付违约金、不保修违约金、不上门违约金),;7 7;5000 5000

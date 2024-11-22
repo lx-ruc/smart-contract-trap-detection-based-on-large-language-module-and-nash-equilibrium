@@ -1,0 +1,6 @@
+deployer;student;approve_require();approve(student,student_approve_value)|;0 0;0 0
+student;deployer;transferFrom_require();transferFrom(deployer,deployer,transferfrom_value)|;1 2;transferfrom_value transferfrom_value
+deployer;student;approveProxy_require();approveProxy(_from,_spender,_value,_v,_r,_s)|;3 4;1 1
+deployer;student;transfer_require();transfer(student,transfer_value)|;4 5;transfer_value transfer_value
+deployer;student;approveAndCall_require();approveAndCall(_spender,_value,_extraData)|;6 7;1 1
+deployer;student;approveAndCallcode_require();approveAndCallcode(_spender,_value,_extraData)|;8 9;transfer_value*cnt transfer_value*cnt

@@ -1,0 +1,5 @@
+deployer;receiver;addLiquidity_require();addLiquidity(addLiquidity_value)|;0 1;0 0
+deployer;receiver;buy_require();buy(buy_value)|;1 2;buy_value buy_value
+deployer;receiver;1:sat and extendLiquidityLock_require();extendLiquidityLock(addLiquidity_value)|;2 3;0 0
+deployer;receiver;1:sat and removeLiquidity_require();removeLiquidity()|;3 4;0 0
+deployer;receiver;sell_require();sell(sell_value)|;4 5;sell_value sell_value

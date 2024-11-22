@@ -1,0 +1,6 @@
+deployer;receiver;approve_require();approve(receiver,receiver_approve_value)|;0 0;0 0
+receiver;deployer;transferFrom_require();transferFrom(deployer,deployer,transferfrom_value)|;1 2;transferfrom_value transferfrom_value
+deployer;receiver;pause_require();pause()|;3 4;1 1
+deployer;receiver;transfer_require();transfer(receiver,transfer_value)|;4 5;transfer_value transfer_value
+deployer;receiver;unpause_require();unpause()|;6 7;1 1
+deployer;receiver;batchTransfer_require();batchTransfer(transfer_addresses,transfer_value)|;8 9;transfer_value*cnt transfer_value*cnt

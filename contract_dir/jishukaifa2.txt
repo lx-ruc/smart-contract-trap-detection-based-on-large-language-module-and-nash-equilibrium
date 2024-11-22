@@ -1,0 +1,20 @@
+player1;player2;;提出技术目标,;0 0;1 0
+player2;player1;1:sat;提交研究开发计划,;0 1;0 1
+player2;player1;2:sat;提交时间进度,;1 2;0 1
+player1;player2;3:sat;提交技术资料清单&提供系统运行环境,;2 3;1 0
+player1;player2;4:sat;支付开发经费和报酬,;4 5;100 100
+player2;player1;5:sat;not(把开发工作转让给第三人承担),;5 6;0 0
+player1;player2;5:sat;must_not(承担部分损失),;5 7;5 5
+player1;player2;5:sat;保密,;5 7;1 0
+player2;player1;5:sat;保密,;5 7;0 1
+player2;player1;5:sat;交付研究开发成果,;5 7;120 80
+player1;player2;10:sat;验收,;7 8;10 10
+player2;player1;10:sat;not(侵犯第三方权益),;7 8;0 1
+player2;player1;12:sat;转让知识产权,;8 9;20 20
+player2;player1;5:sat;not(开发成果转让给第三人),;5 7;0 0
+player1;player2;13:sat;乙方有署名权,;9 10;10 10
+player1;player2;10:sat;利用开发经费购置的有关设备器材归乙方所有,;7 8;0 10
+player2;player1;12:sat;甲方的后续技术开发成果归甲方所有,;9 10;50 0
+player1;player2;12:sat;乙方的后续技术开发成果归乙方所有,;9 10;0 50
+player1;player2;1:vio or 4:vio or 5:vio or 7:vio or 8:vio or 11:vio or 15:vio or 16:vio or 18:vio;must(赔偿),;11 11;1500 1500
+player2;player1;2:vio or 3:vio or 6:vio or 9:vio or 10:vio or 12:vio or 13:vio or 14:vio or 17:vio;must(赔偿),;11 11;1500 1500

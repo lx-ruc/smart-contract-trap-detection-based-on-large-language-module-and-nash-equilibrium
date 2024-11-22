@@ -1,0 +1,6 @@
+player1;player2;;approve(player2,player2_approve_value),;0 0;0 0
+player2;player1;1:sat and transferfrom_require();transferfrom(player1,player1,transferfrom_value),;1 2;transferfrom_value transferfrom_value
+player1;player2;whenNotPaused and OnlyOwner;pause(),;3 4;1 1
+player1;player2;whenNotPaused and transfer_require();transfer(player2,transfer_value),;4 5;transfer_value transfer_value
+player1;player2;whenPaused and OnlyOwner;unpause(),;6 7;1 1
+player1;player2;batchTransfer_require();batchTransfer(transfer_addresses,transfer_value),;8 9;transfer_value*cnt transfer_value*cnt

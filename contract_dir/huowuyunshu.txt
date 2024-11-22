@@ -1,0 +1,16 @@
+player1;player2;;说明货物情况、货物运载方式,;0 0;0 0
+player2;player1;1:sat;安排指定车辆和司机上门取件,;1 1;100 80
+player1;player2;1:sat;告知乙方货物体积和数量,;1 2;0 0
+player2;player1;2:sat and 3:sat;到甲方仓库取货,;3 4;50 50
+player2;player1;1:sat;在甲方要求退货的时间内到甲方合作商仓库及时取货,;2 2;100 100
+player1;player2;5:sat;甲方供货商需提供包装完好的商品、一次性标签不得破损,;2 3;50 0
+player2;player1;5:vio and 6:sat;must(乙方丢失退货物品承担责任),;3 4;200 200
+player1;player2;1:sat and 3:sat;提前四小时告知有大量货物需要乙方运输,;3 3;0 0
+player2;player1;2:sat;在2小时内告知甲方，运输途中遇到交通事故、恶劣天气等原因导致延误,;2 3;0 0
+player2;player1;9:vio;承担告知不及时的后果,;4 5;50 50
+player2;player1;4:vio or 9:vio;承受运输超时的处罚,;4 5;100 100
+player2;player1;2:vio;承受服务态度恶劣、提供车辆信息不符、不遵守作业程序导致货物破损的处罚,;2 3;60 60
+player2;player1;4:sat;全额赔偿丢失或损坏的赠品,;4 5;100 100
+player1;player2;2:sat and 4:sat and 5:sat;结算工资,;3 4;500 500
+player2;player1;2:vio or 4:vio or 5:vio;保证合同履行，向甲方提供保证金,;5 6;1000 1000
+player1;player2;15:sat;甲方收到清算报告后10日内返还乙方保证金,;6 16;1000 1000

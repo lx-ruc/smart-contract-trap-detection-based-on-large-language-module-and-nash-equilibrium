@@ -1,0 +1,6 @@
+deployer;student;whenNotPaused and OnlyOwner;pause(),;0 1;1 1
+deployer;student;whenPaused and OnlyOwner;unpause(),;1 2;1 1
+deployer;student;;approve(student,student_approve_value),;2 3;0 0
+deployer;student;whenNotPaused and transfer_require();transfer(student,transfer_value),;3 4;transfer_value transfer_value
+deployer;student;batchTransfer_require();batchTransfer(transfer_addresses,transfer_value),;4 5;transfer_value*cnt transfer_value*cnt
+student;deployer;transferFrom_require();transferFrom(deployer,deployer,transferfrom_value),;5 6;transferfrom_value transferfrom_value

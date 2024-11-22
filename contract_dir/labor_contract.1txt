@@ -1,0 +1,23 @@
+player2;player1;;在甲方的经营地点从事xx岗位,;0 10;0 0
+player1;player2;1:sat;根据需要调整乙方工作岗位，制定工时、休息和休假制度,;11 12;0 0
+player2;player1;2:sat;按照甲方的制度进行休假,;13 14;0 0
+player1;player2;1:sat and 2:sat and 3:sat;支付加班费，依法确定乙方工资水平,;13 14;20 20
+player1;player2;4:sat;支付试用期工资，并且不得低于最低标准,;17 18;50 50
+player1;player2;4:sat;根据生产经营情况调整乙方工资待遇,;19 20;5 0
+player1;player2;4:sat;每月按时支付乙方工资,;21 22;200 200
+player2;player1;7:sat;工作,;23 23;330 150
+player2;player1;7:sat;在10日内对工资提出异议,;23 24;5 0
+player1;player2;1:sat;参加社会保险,;25 26;10 0
+player2;player1;1:sat;参加社会保险,;27 28;0 10
+player1;player2;1:sat;解除劳动合同，出具离职证明,;29 30;5 0
+player2;player1;1:sat;劳动合同解除，及时交接工作,;31 32;0 5
+player1;player2;1:sat;提供劳动防护用品，保护乙方的安全和健康，对乙方进行思想政治、职业道德、业务技术、劳动安全卫生及有关规章制度的教育和培训,;33 34;5 5
+player2;player1;1:sat and 2:sat 3:sat and 6:sat and 10:sat;自觉遵守国家和本公司规程,;37 38;0 0
+player1;player2;1:sat;对乙方从事接触职业病危害作业的，甲方应告知乙方并按国家有关规定组织上岗前和离岗时的职业健康检查，在合同期内应定期对乙方进行职业健康检查,;39 40;0 0
+player1;player2;3:vio or 8:vio or 10:vio or 12:vio or 14:vio;乙方资料造假、违反公司规定、违反法律法规，甲方单方面解除合同,;41 42;0 0
+player2;player1;1:sat;保守商业秘密,;43 44;0 0
+player2;player1;17:vio;违反保密，赔偿经济损失,;45 46;300 300
+player2;player1;1:sat;提前15天提出离职,;47 48;0 0
+player2;player1;19:vio;没有及时提出离职，赔偿经济损失,;49 50;100 100
+player1;player2;1:vio;must(违反合同规定，赔偿对方损失),;51 52;500 500
+player2;player1;1:vio;must(违反合同规定，赔偿对方损失),;53 54;500 500

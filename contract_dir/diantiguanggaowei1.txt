@@ -1,0 +1,16 @@
+player2;player1;;发布广告位信息,;0 1;1 1
+player1;player2;1:sat;支付500押金,;1 2;500 500
+player2;player1;2:sat;决定广告发布内容,;2 3;10 10
+player1;player2;2:sat;保证广告的真实性和合法性,;2 4;10 10
+player1;player2;2:sat;缴纳租金,;2 5;1500 1500
+player1;player2;2:sat;缴纳相关费用,;2 6;50 0
+player2;player1;3:sat and 4:sat and 5:sat and 6:sat;提供广告位给甲方使用,;6 7;2500 1600
+player2;player1;6:sat;维护广告位使用,;7 9;30 30
+player2;player1;3:vio;must(全额退还押金并赔偿甲方),;3 4;20 20
+player1;player2;2:vio;must(全额退还押金并赔偿甲方),;3 4;1000 1000
+player2;player1;1:vio;must(全额退还押金并赔偿甲方),;3 4;2 2
+player2;player1;7:vio;must(全额退还押金并赔偿甲方),;7 8;3200 3200
+player1;player2;4:vio;must(支付违约款),;4 5;20 20
+player1;player2;5:vio;must(支付违约款),;5 6;3000 3000
+player1;player2;6:vio;must(支付违约款),;9 10;100 100
+player2;player1;8:vio;must(支付违约款),;9 10;600 600

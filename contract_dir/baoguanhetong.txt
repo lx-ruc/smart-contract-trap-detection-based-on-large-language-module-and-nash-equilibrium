@@ -1,0 +1,8 @@
+player2;player1;;寄存人提供保管物的信息：是否有瑕疵、是否有货币、证券或者其他贵重物,;0 0;0 0
+player1;player2;1:sat;寄存人交付保管物时，保管人应当验收,;1 1;0 0
+player2;player1;2:sat;交保管费,;2 2;1000 1000
+player2;player1;3:vio;没交保管费，保管人可留置保管物,;3 3;2000 2000
+player1;player2;1:sat;在xx日-xx日保管物品,;1 1;600 1200
+player1;player2;5:vio;must(没有保管好物品，赔偿),;2 2;2000 2000
+player1;player2;6:vio;must(合同履行由争议，仲裁),;3 3;3000 3000
+player2;player1;4:vio;must(合同履行由争议，仲裁),;4 4;3000 3000

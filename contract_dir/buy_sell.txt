@@ -1,0 +1,10 @@
+player1;player2;;没有违规,;0 10;0 0
+player1;player2;;拥有所有权,;0 10;0 0
+player1;player2;;无留置权,;0 10;0 0
+player1;player2;;无代理索赔,;0 10;0 0
+player2;player1;;没有违约,;0 10;0 0
+player2;player1;1:sat and 2:sat and 3:sat and 4:sat;pay,;11 12;6 6
+player1;player2;5:sat and 6:sat;delivery,;12 13;4 9
+player2;player1;6:sat and 7:sat;pay_tex,;14 14;1 1
+player1;player2;1:vio or 2:vio or 3:vio or 4:vio or 7:vio;must(仲裁player1),;15 15;10 10
+player2;player1;5:vio or 6:vio or 8:vio;must(仲裁player),;16 16;10 10

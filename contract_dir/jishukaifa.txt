@@ -1,0 +1,30 @@
+player1;player2;;提出开发xxx软件,;0 1;0 0
+player2;player1;1:sat;提交开发计划,;1 2;0 5
+player2;player1;1:sat and 2:sat;按进度完成工作,;2 3;0 0
+player1;player2;2:sat and 3:sat;向乙方提供技术清单,;3 4;5 0
+player1;player2;4:sat;支付研发经费（一次或分期）,;5 5;100 100
+player1;player2;1:sat;合同变更需要双方协商一致，x日未回复视为同意,;1 1;0 0
+player2;player1;1:sat;合同变更需要双方协商一致，x日未回复视为同意,;1 1;0 0
+player2;player1;5:sat;未经甲方同意不得把项目转让给第三方,;6 6;0 0
+player1;player2;4:sat;项目有难度，开发失败承担风险,;7 7;100 0
+player2;player1;4:sat;可能有风险，造成损失要提前告知甲方,;7 7;0 0
+player2;player1;10:vio;逾期未通知甲方，承担扩大的损失,;8 8;0 80
+player1;player2;4:sat;保密信息,;8 8;0 0
+player2;player1;4:sat;保密信息,;8 8;0 0
+player1;player2;12:vio;泄密承担损失,;9 9;50 0
+player2;player1;13:vio;泄密承担损失,;9 9;0 50
+player2;player1;4:sat;交付研究开发成果,;9 9;100 80
+player1;player2;16:sat;验收研发成果,;10 10;50 0
+player2;player1;17:sat;保证开发成果不侵权,;11 11;0 0
+player2;player1;18:vio;被第三方指控侵权，乙方承担责任,;12 12;200 200
+player2;player1;16:sat;交付研发成果前不得转让给第三人,,;12 12;0 0
+player2;player1;20:vio;交付给第三人，乙方赔偿,,;12 12;100 100
+player2;player1;16:sat;乙方完成本合同项目的研究开发人员享有在有关技术成果文件上写明技术成果完成者的权利和取得有关荣誉证书、奖励的权利,;10 10;0 0
+player1;player2;16:sat;乙方利用研究开发经费所购置与研究开发工作有关的设备、器材、资料等财产，归甲方所有,;10 10;10 0
+player2;player1;16:sat;交付开发成果后为甲方提供技术指导和培训,;10 10;0 30
+player1;player2;1:vio or 4:vio or 5:vio or 6:vio or 8:vio or 10:vio or 12:vio or 14:vio or 17:vio;违反合同规定，赔偿5%,;9 9;5 5
+player2;player1;2:vio or 3:vio or 7:vio or 8:vio or 10:vio or 11:vio or 15:vio or 16:vio or 18:vio or 19:vio or 20:vio or 21:vio or 22:vio or 24:vio;违反合同规定，赔偿5%,;9 9;0 5
+player1;player2;16:sat;交付后根据研究成果改进，获取的新技术成果归乙方所有,;10 10;50 0
+player2;player1;16:sat;交付后根据研究成果改进，获取的新技术成果归甲方所有,;10 10;0 0
+player1;player2;1:sat;发生不可抗力导致合同无法履行，通知乙方解除合同,;1 1;10 10
+player1;player2;1:sat;发生不可抗力导致合同无法履行，通知甲方解除合同,;1 1;10 10
