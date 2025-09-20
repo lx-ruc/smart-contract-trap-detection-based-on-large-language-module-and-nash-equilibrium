@@ -1,0 +1,10 @@
+deployer;receiver;CurveLPToken.approve_require();CurveLPToken.approve(CurveLPToken.approve_spender, CurveLPToken.approve_amount)|;0 1;receiver_CurveLPToken.approve_payoff deployer_CurveLPToken.approve_payoff
+receiver;deployer;1:sat and Sett.deposit_require();Sett.deposit(Sett.deposit_amount)|;1 2;receiver_Sett.deposit_payoff deployer_Sett.deposit_payoff
+receiver;deployer;2:sat and Sett.approve_require();Sett.approve(Sett.approve_spender, Sett.approve_amount)|;2 3;receiver_Sett.approve_payoff deployer_Sett.approve_payoff
+receiver;deployer;3:sat and BadgerSettPeak.mint_require();BadgerSettPeak.mint(BadgerSettPeak.mint_poolId, BadgerSettPeak.mint_inAmount, BadgerSettPeak.mint_merkleProof)|;3 4;receiver_BadgerSettPeak.mint_payoff deployer_BadgerSettPeak.mint_payoff
+deployer;receiver;4:sat and Core.setPeakStatus_require();Core.setPeakStatus(Core.setPeakStatus_peak, Core.setPeakStatus_state)|;4 5;deployer_Core.setPeakStatus_payoff receiver_Core.setPeakStatus_payoff
+receiver;deployer;5:sat and BadgerSettPeak.redeem_for_receiver_require();BadgerSettPeak.redeem_for_receiver(BadgerSettPeak.redeem_poolId, BadgerSettPeak.redeem_for_receiver_inAmount)|;5 6;receiver_BadgerSettPeak.redeem_payoff deployer_BadgerSettPeak.redeem_payoff
+deployer;receiver;6:sat and Core.collectFee_require();Core.collectFee()|;6 7;deployer_Core.collectFee_payoff receiver_Core.collectFee_payoff
+deployer;receiver;7:sat and BadgerSettPeak.redeem_for_deployer_require();BadgerSettPeak.redeem_for_deployer(BadgerSettPeak.redeem_poolId, BadgerSettPeak.redeem_for_deployer_inAmount)|;7 8;receiver_BadgerSettPeak.redeem_payoff deployer_BadgerSettPeak.redeem_payoff
+deployer;receiver;Sett.withdrawAll_for_deployer_require();Sett.withdrawAll_for_deployer()|;8 9;deployer_Sett.withdrawAll_payoff receiver_Sett.withdrawAll_payoff
+receiver;receiver;Sett.withdrawAll_for_receiver_require();Sett.withdrawAll_for_receiver()|;9 10;deployer_Sett.withdrawAll_payoff receiver_Sett.withdrawAll_payoff

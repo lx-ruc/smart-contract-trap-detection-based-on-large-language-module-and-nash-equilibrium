@@ -1,0 +1,6 @@
+deployer;receiver;approve_require();approve(approve_spender,approve_value)|;0 1;deployer_approve_payoff receiver_approve_payoff
+receiver;deployer;transferFrom_require();transferFrom(deployer,transferFrom_to,transferFrom_value)|;1 2;deployer_transferfrom_payoff receiver_transferfrom_payoff
+receiver;deployer;transfer_require();transfer(transfer_to,transfer_value)|;2 3;deployer_transfer_payoff receiver_transfer_payoff
+deployer;receiver;totalSupply_require();totalSupply()|;3 4;deployer_totalSupply_payoff receiver_totalSupply_payoff
+deployer;receiver;balanceOf_require();balanceOf(balanceOf_owner)|;4 5;deployer_balanceOf_payoff receiver_balanceOf_payoff
+deployer;receiver;allowance_require();allowance(allowance_owner,allowance_spender)|;5 6;deployer_allowance_payoff receiver_allowance_payoff

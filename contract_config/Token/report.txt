@@ -1,0 +1,4 @@
+https://etherscan.io/address/0x418c24191ae947a78c99fdc0e45a1f96afb254be#code
+UERII
+mint函数是public，没有权限限制，任何人都能调用mint函数给自己铸币
+导致代币超发

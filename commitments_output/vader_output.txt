@@ -1,0 +1,6 @@
+deployer;receiver;Vader.approve_require();Vader.approve(Vader.approve_spender,Vader.approve_amount)|;0 1;deployer_Vader.approve_payoff receiver_Vader.approve_payoff
+receiver;deployer;Vether.approve_require();Vether.approve(Vether.approve_spender,Vether.approve_amount)|;1 2;receiver_Vether.approve_payoff deployer_Vether.approve_payoff
+receiver;deployer;2:sat and Vader.upgrade_require();Vader.upgrade(Vader.upgrade_amount)|;2 3;receiver_Vader.upgrade_payoff deployer_Vader.upgrade_payoff
+deployer;receiver;1:sat and 3:sat and Vader.burnFrom_require();Vader.burnFrom(Vader.burnFrom_account,Vader.burnFrom_amount)|;4 5;receiver_Vader.burnFrom_payoff deployer_Vader.burnFrom_payoff
+receiver;deployer;3:sat and Vader.transfer_require();Vader.transfer(Vader.transfer_recipient,Vader.transfer_amount)|;5 6;receiver_Vader.transfer_payoff deployer_Vader.transfer_payoff
+deployer;receiver;1:sat and 3:sat and Vader.transferFrom_require();Vader.transferFrom(Vader.transferFrom_sender,Vader.transferFrom_recipient,Vader.transferFrom_amount)|;6 7;deployer_Vader.transferFrom_payoff receiver_Vader.transferFrom_payoff

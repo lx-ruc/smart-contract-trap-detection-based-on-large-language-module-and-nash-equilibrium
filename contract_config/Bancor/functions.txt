@@ -1,0 +1,4 @@
+deployer XBPToken.issue(XBPToken.issue_to, XBPToken.issue_amount)
+deployer XBPToken.approve(XBPToken.approve_spender, XBPToken.approve_value)
+deployer XBPToken.transfer(XBPToken.transfer_to, XBPToken.transfer_value)
+receiver XBPToken.transferFrom(XBPToken.transferFrom_from, XBPToken.transferFrom_to, XBPToken.transferFrom_value)

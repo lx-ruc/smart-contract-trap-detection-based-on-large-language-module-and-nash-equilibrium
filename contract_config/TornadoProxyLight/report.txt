@@ -1,0 +1,2 @@
+代理合约
+仅有deposit和withdraw两个函数，byte类型的入参数据需要自己构造

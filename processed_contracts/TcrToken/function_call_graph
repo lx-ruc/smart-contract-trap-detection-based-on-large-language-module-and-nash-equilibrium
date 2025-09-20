@@ -1,0 +1,7 @@
+{
+    "approve": ["transferFrom", "permit"],
+    "permit": ["transferFrom"],
+    "transferFrom": [],
+    "transfer": [],
+    "mint": []
+}

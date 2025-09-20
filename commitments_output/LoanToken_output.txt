@@ -1,0 +1,3 @@
+deployer;receiver;balanceOf_require();balanceOf(balanceOf_who)|;0 1;deployer_balanceOf_payoff receiver_balanceOf_payoff
+receiver;deployer;1:sat and transfer_require();transfer(transfer_to,transfer_value)|;1 2;deployer_transfer_payoff receiver_transfer_payoff
+receiver;deployer;1:sat and transferFrom_require();transferFrom(transferFrom_from,transferFrom_to,transferFrom_value)|;2 3;deployer_transferFrom_payoff receiver_transferFrom_payoff

@@ -1,0 +1,8 @@
+{
+  "approve": ["transferFrom"],
+  "transferFrom": [],
+  "transfer": [],
+  "totalSupply": [],
+  "balanceOf": [],
+  "allowance": []
+}

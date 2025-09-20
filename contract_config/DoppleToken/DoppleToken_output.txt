@@ -1,0 +1,5 @@
+deployer;receiver;DoppleToken.mint_require();DoppleToken.mint(DoppleToken.mint_to, DoppleToken.mint_amount)|;0 1;deployer_DoppleToken.mint_payoff=DoppleToken.mint_amount receiver_DoppleToken.mint_payoff=DoppleToken.mint_amount
+deployer;receiver;1:sat and DoppleToken.lock_require();DoppleToken.lock(DoppleToken.lock_account, DoppleToken.lock_amount)|;1 2;deployer_DoppleToken.lock_payoff=DoppleToken.lock_amount receiver_DoppleToken.lock_payoff=DoppleToken.lock_amount
+deployer;receiver;2:sat and DoppleToken.setReleaseBlock_require();DoppleToken.setReleaseBlock(DoppleToken.setReleaseBlock_startReleaseBlock, DoppleToken.setReleaseBlock_endReleaseBlock)|;2 3;deployer_DoppleToken.setReleaseBlock_payoff=0 receiver_DoppleToken.setReleaseBlock_payoff=0
+receiver;deployer;3:sat and DoppleToken.unlock_require();DoppleToken.unlock()|;3 4;receiver_DoppleToken.unlock_payoff=unlocked_amount deployer_DoppleToken.unlock_payoff=unlocked_amount
+receiver;deployer;4:sat and DoppleToken.transferAll_require();DoppleToken.transferAll(DoppleToken.transferAll_to)|;5 6;receiver_DoppleToken.transferAll_payoff=total_balance deployer_DoppleToken.transferAll_payoff=total_balance

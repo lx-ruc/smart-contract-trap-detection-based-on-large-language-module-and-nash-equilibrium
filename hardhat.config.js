@@ -4,11 +4,28 @@ require("@nomicfoundation/hardhat-toolbox");
 module.exports = {
   solidity: {
     compilers: [
-      { version: "0.4.22" },
-      { version: "0.4.23" },
-      { version: "0.4.24" },
-      { version: "0.8.18" }
-    ]
+      // { version: "0.4.22" },
+      // { version: "0.4.23" },
+      // { version: "0.4.24" },
+      // { version: "0.8.18" },
+      // { version: "0.5.16" },
+      // { version: "0.5.17" },
+      // { version: "0.8.20" },
+      // { version: "0.8.2" },
+      // { version: "0.4.19" }
+      // { version: "0.6.2" }
+      // { version: "0.5.16" },
+      // { version: "0.8.3" },
+      // { version: "0.8.9" },
+      // { version: "0.5.16" },
+      { version: "0.4.16" }
+    ],
+    settings: {
+      optimizer: {
+        enabled: true,
+        runs: 200,
+      },
+    }
   },
   networks: {
     gana: {

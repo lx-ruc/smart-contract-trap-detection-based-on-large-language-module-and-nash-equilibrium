@@ -1,0 +1,4 @@
+deployer BecToken.approve(approve_spender,approve_value)
+deployer BecToken.transfer(transfer_to,transfer_value)
+deployer BecToken.batchTransfer(batchTransfer_receivers,batchTransfer_value)
+receiver BecToken.transferFrom(deployer,receiver,transfer_value)

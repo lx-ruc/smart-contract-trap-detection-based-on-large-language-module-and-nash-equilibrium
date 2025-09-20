@@ -1,0 +1,3 @@
+deployer;receiver;approve_require();BecToken.approve(receiver,approve_value)|;0 1;deployer_approve_payoff receiver_approve_payoff
+deployer;receiver;batchTransfer_require();BecToken.batchTransfer(batchTransfer_receivers,batchTransfer_value)|;3 100;deployer_batchTransfer_payoff receiver_batchTransfer_payoff
+receiver;deployer;1:sat and transferFrom_require();BecToken.transferFrom(deployer,receiver,transfer_value)|;200 300;deployer_transferFrom_payoff receiver_transferFrom_payoff

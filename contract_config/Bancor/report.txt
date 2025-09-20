@@ -1,0 +1,15 @@
+代码：第270行-第283行
+function transferFrom(address _from, address _to, uint256 _value)
+        public
+        validParamData(3)
+        validAddress(_from)
+        validAddress(_to)
+        notThis(_to)
+        returns (bool success)
+    {
+        allowance[_from][msg.sender] = allowance[_from][msg.sender].sub(_value);
+        balanceOf[_from] = balanceOf[_from].sub(_value);
+        balanceOf[_to] = balanceOf[_to].add(_value);
+        Transfer(_from, _to, _value);
+        return true;
+    }

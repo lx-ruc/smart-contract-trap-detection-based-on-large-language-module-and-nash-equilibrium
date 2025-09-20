@@ -1,0 +1,4 @@
+receiver;deployer;Token.mint_require();Token.mint()|;0 1;receiver_Token.mint_payoff deployer_Token.mint_payoff
+deployer;receiver;Token.approve_require();Token.approve(Token.approve_spender,Token.approve_amount)|;1 2;deployer_Token.approve_payoff receiver_Token.approve_payoff
+receiver;deployer;Token.transferFrom_require();Token.transferFrom(Token.transferFrom_sender,Token.transferFrom_recipient,Token.transferFrom_amount)|;2 3;receiver_Token.transferFrom_payoff deployer_Token.transferFrom_payoff
+deployer;receiver;Token.transfer_require();Token.transfer(Token.transfer_recipient,Token.transfer_amount)|;3 4;deployer_Token.transfer_payoff receiver_Token.transfer_payoff

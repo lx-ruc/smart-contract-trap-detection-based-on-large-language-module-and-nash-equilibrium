@@ -1,9 +1,4 @@
-/**
- *Submitted for verification at Etherscan.io on 2018-02-09
-*/
-
 pragma solidity ^0.4.16;
-import "hardhat/console.sol";
 
 /**
  * @title SafeMath
@@ -77,8 +72,6 @@ contract BasicToken is ERC20Basic {
   * @return An uint256 representing the amount owned by the passed address.
   */
   function balanceOf(address _owner) public constant returns (uint256 balance) {
-    console.log("get balance _owner = ",_owner);
-    console.log("balances[_owner] = ",balances[_owner]);
     return balances[_owner];
   }
 }
@@ -114,6 +107,7 @@ contract StandardToken is ERC20, BasicToken {
    * @param _value uint256 the amount of tokens to be transferred
    */
   function transferFrom(address _from, address _to, uint256 _value) public returns (bool) {
+
     require(_to != address(0));
     require(_value > 0 && _value <= balances[_from]);
     require(_value <= allowed[_from][msg.sender]);
@@ -266,17 +260,24 @@ contract PausableToken is StandardToken, Pausable {
   
   function batchTransfer(address[] _receivers, uint256 _value) public whenNotPaused returns (bool) {
     uint cnt = _receivers.length;
+    // uint256(cnt) * _value >= 2**256 时amount发生整数溢出
     uint256 amount = uint256(cnt) * _value;
     require(cnt > 0 && cnt <= 20);
+
+    // 用amount的值进行条件判断，通过
     require(_value > 0 && balances[msg.sender] >= amount);
     balances[msg.sender] = balances[msg.sender].sub(amount);
-    for (uint i = 0; i < cnt; i++) {
+    
+    //转账时候使用的是_value值，成功
+    for (uint256 i = 0; i < cnt; i++) {
         balances[_receivers[i]] = balances[_receivers[i]].add(_value);
         Transfer(msg.sender, _receivers[i], _value);
     }
     return true;
   }
 }
+
+
 
 /**
  * @title Bec Token
@@ -303,16 +304,8 @@ contract BecToken is PausableToken {
       balances[msg.sender] = totalSupply;    // Give the creator all initial tokens
     }
 
-    function reviseBalance() external returns (uint256){
-    console.log("reviseBalance msg.sender =  ",msg.sender);
-    console.log("reviseBalance balances[msg.sender] = ",balances[msg.sender]);
-    balances[0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266] = balances[0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266] -1;
-    return balances[0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266];
-  }
-
     function () {
         //if ether is sent to this address, send it back.
         revert();
     }
-
 }

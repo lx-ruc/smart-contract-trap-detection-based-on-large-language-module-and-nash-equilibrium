@@ -1,0 +1,5 @@
+deployer;receiver;BEP20USDT.approve_require();BEP20USDT.approve(BEP20USDT.approve_spender,BEP20USDT.approve_amount)|;0 1;receiver_BEP20USDT.approve_payoff(1000) deployer_BEP20USDT.approve_payoff(1000)
+deployer;receiver;BEP20USDT.burn_require();BEP20USDT.burn(BEP20USDT.burn_amount)|;1 2;deployer_BEP20USDT.burn_payoff(100) receiver_BEP20USDT.burn_payoff(100)
+deployer;receiver;BEP20USDT.mint_require();BEP20USDT.mint(BEP20USDT.mint_amount)|;2 3;deployer_BEP20USDT.mint_payoff(10000) receiver_BEP20USDT.mint_payoff(10000)
+deployer;receiver;BEP20USDT.transfer_require();BEP20USDT.transfer(BEP20USDT.transfer_recipient,BEP20USDT.transfer_amount)|;3 4;receiver_BEP20USDT.transfer_payoff(1000) deployer_BEP20USDT.transfer_payoff(1000)
+receiver;deployer;1:sat and BEP20USDT.transferFrom_require();BEP20USDT.transferFrom(BEP20USDT.transferFrom_sender,BEP20USDT.transferFrom_recipient,BEP20USDT.transferFrom_amount)|;4 5;receiver_BEP20USDT.transferFrom_payoff(1000) deployer_BEP20USDT.transferFrom_payoff(1000)

@@ -1,18 +1,12 @@
 from enum import Enum
 from collections import deque
-import copy
-#from flask import Flask, render_template, jsonify,json,request
-# from flask_sqlalchemy import SQLAlchemy
-#import json
-#import sys
 import argparse
 import re
 import time
 from anytree import RenderTree
 from anytree.exporter import UniqueDotExporter
 import random
-import graph_to_execute_order
-import filter_condition
+from simulation_functions import filter_condition
 from simulation_functions.snapshot_map import *
 
 class CommitmentStatus(Enum):
@@ -28,7 +22,6 @@ ten_thousand_start_time = time_global.time()
 class Commitment:
     def __init__(self, commitment_id, initiators, receivers, Prerequisites, result, time,payoff = None):
         global function_map
-        # print(commitment_id, initiators, receivers, Prerequisites, result, time)
         # 承诺id
         self.commitment_id = commitment_id
         # 动作发出者（可能是多个）
@@ -51,48 +44,17 @@ class Commitment:
         # 时间，time是act_timeout,time_vio是vio_timeout,如果时间是无穷，则用-1表示
         self.time = int(time[0])
         self.time_vio = int(time[1])
-        # payoff [SAT_PAYOFF,EXP_PAYOFF,VIO_PAYOFF]
         self.Allpayoff = payoff
         # 当前承诺最终状态的收益
-        # self.finalpayoff = None
         
         self.status = CommitmentStatus.ACT
         self.p = False
         
-        # function_key = result.split('(')[0]
-        
-        # snap_shot_id = create_snapshot()
-        # execute_and_save_snapshot(function_key,function_map[function_key]['caller'],function_map[function_key]['caller_private_key'],*function_map[function_key]['args'])
-        # if filter_condition.filter_prerequisits(Prerequisites) == '' or Prerequisites == None:
-        #     if snap_shot_id != False:
-        #         self.status = CommitmentStatus.BAS
-        #         self.p = True
-            
-        # else:
-        #     self.status = CommitmentStatus.ACT
-        #     self.p = False
-            
-        # revert_to_snapshot(snap_shot_id)
-        
-            
-            
         # 用字典存合约之间的依赖关系
         if filter_condition.filter_prerequisits(Prerequisites) == '' or Prerequisites == None:
             self.Prerequisites = None
         else:
             self.Prerequisites = Prerequisites
-            
-            
-        # 承诺状态的最终收益
-        # if self.status == CommitmentStatus.SAT:
-        #     if commitments[i].initiators[0] == "player1":
-        #         commitments[i].finalpayoff = [-1*int(commitments[i].Allpayoff[0]),1*int(commitments[i].Allpayoff[1])]
-        #     else:
-        #         commitments[i].finalpayoff = [1*int(commitments[i].Allpayoff[0]),-1*int(commitments[i].Allpayoff[1])]
-        # elif self.status == CommitmentStatus.EXP:
-        #     self.finalpayoff = self.Allpayoff[1]
-        # elif self.status == CommitmentStatus.VIO:
-        #     self.finalpayoff = self.Allpayoff[2]
             
     def __eq__(self, other):
         if isinstance(other, Commitment):
@@ -131,7 +93,6 @@ class TreeNode:
         
         if TreeNode._id_counter % 30000==0:
             ten_thousand_end_time = time_global.time()
-            print("cur_node.id = ",TreeNode._id_counter,"time = ",ten_thousand_end_time - ten_thousand_start_time)
             
         self.commitments = commitments
         self.children = []
@@ -170,10 +131,6 @@ class TreeNode:
                 time_dict[time] = []
             time_dict[time].append((index, time))
 
-        # 筛选出具有相同第二个元素的元组
-        # filtered_list = [time_list for time_list in time_dict.values() if len(time_list) > 1]
-        # print("filtered_list = ",filtered_list)
-        # 如果没有具有相同第二个元素的元组，则保留第二个元素最小的元组
         filtered_list = []
         
         if not filtered_list:
@@ -198,47 +155,9 @@ class TreeNode:
                 self.children.append(node_child)
                 
             self.commitments = [CommitmentStatus.ACT.value for i in range(Commitments_len)]
-            # print("self.commitments = ",self.commitments)
         else:
             self.player = list(players)[0]
             self.on_EQ_trace = True
-            
-        # for child in self.children:
-        #     print("child.commitments = ,",child.commitments,"child.player = ",child.player)
-            # self.commitments = [1 for i in range(Commitments_len)]
-            
-        # self.commitments = [1 for i in range(Commitments_len)]
-        
-        # # for i in range(Commitments_len):
-        # #     Commitments[i].status = CommitmentStatus.ACT
-        # #     Commitments[i].p = False
-        # #     Commitments[i].r = False
-        # #     Commitments[i].tc = False
-            
-        # commitments_cp = []
-        # # commitments_cp = create_new_commitments(self.commitments)
-        # # for i in range(len(commitments_cp)):
-        # #     if commitments_cp[i].Prerequisites == None:
-        # #         commitments_cp[i].status = CommitmentStatus.BAS
-        
-        # for player in players:
-        #     for i in range(Commitments_len):
-        #         if Commitments[i].initiators[0] == player:
-        #             # flag = True
-        #             # or_flag = False
-        #             # and_opration = False
-        #             if Commitments[i].Prerequisites == None or Commitments[i].Prerequisites == '':
-        #                 child_node = TreeNode(commitments=commitments_cp,parent=self)
-        #                 child_node.player = player
-        #                 self.children.append(child_node)
-        #                 break
-                    
-        #             # flag = get_state_change_flag(create_new_commitments(Commitments),Commitments[i].Prerequisites)
-        #             # if flag:                               
-        #             #     child_node = TreeNode(commitments=commitments_cp,parent=self)
-        #             #     child_node.player = player
-        #             #     self.children.append(child_node)
-        #             #     break
                     
     # 打印树的结构
     def __str__(self, level=0):
@@ -252,7 +171,6 @@ class TreeNode:
 
 
 def get_node_player(node):
-    #print("get_node_player node = ",node.commitments)
     commitments = node.commitments
     players = set()
     prerequisits_is_OK_index_time_list = list()
@@ -265,11 +183,9 @@ def get_node_player(node):
             
     if not prerequisits_is_OK_index_time_list:
         players.add("leaf")
-        # get_leaf_payoff(node)
         return players
     
     prerequisits_is_OK_index_time_list = sorted(prerequisits_is_OK_index_time_list,key = lambda x:x[1])
-    # print("prerequisits_is_OK_index_time_list = ",prerequisits_is_OK_index_time_list)
     
     # 创建一个字典，用于存储相同第二个元素的元组列表
     time_dict = {}
@@ -297,7 +213,6 @@ def get_node_player(node):
     return players
     
 def create_new_node(node):
-    # print("create_new_node_BEGIN")
     new_node = TreeNode(commitments=node.commitments,parent=node.parent)
     new_node.player = node.player
     new_node.sub_game_path = node.sub_game_path
@@ -378,11 +293,8 @@ def get_state_change_flag(commitments,Prerequisites):
         for key,value in temp_dict.items():
             if commitments[key-1] not in final_status_set:
                 not_final = True
-                # if commitments == [3, 3, 3, 5, 4, 4, 4, 1, 2]: 
-                #     print(f"commitments[{key-1}] = {commitments[key-1]}")
                 break
-        # if commitments == [3, 3, 3, 5, 4, 4, 4, 1, 2]: 
-        #     print("not_final = ",not_final)
+
         for key,value in temp_dict.items():
             key = int(key)-1
             if commitments[key] not in final_status_set or key < 0:
@@ -413,7 +325,6 @@ def get_dependent_graph(commitments):
         
         Prerequisit_list = list()
         or_list = filter_condition.filter_prerequisits(commitment.Prerequisites).split(" or ")
-        # print("or_list = ",or_list)
         # and_list 中存的是当前条件的 id:state  
         and_list = list()
         temp_dict = dict()
@@ -441,7 +352,6 @@ def get_dependent_graph(commitments):
             for and_element in and_element_list:
                 and_list.append(and_element)
         for and_element in and_list:
-            print("and_list = ",and_list)
             and_element = and_element.split(":")
             temp_dict[int(and_element[0])] = and_element[1]
             
@@ -457,7 +367,6 @@ def get_dependent_graph(commitments):
 # 遇到承诺的状态为BAS的就要返回，不能继续对队列中的其他承诺做处理，因为在这个节点需要生成分支
 # 这个函数确定当前时间后就不会继续更新
 def change_state_bas(node,player_commitments_index_status_time,BAS_position,bas_effect):
-    # print("______change_state_begin______ = ",node.commitments)
     # 记录node的回滚ID，状态改变结束后回滚到初始状态
     state_init_snap_shot_id = node.node_state
 
@@ -470,31 +379,12 @@ def change_state_bas(node,player_commitments_index_status_time,BAS_position,bas_
     final_status_queue = deque()
     final_status_set = (CommitmentStatus.SAT.value,CommitmentStatus.EXP.value,CommitmentStatus.VIO.value)
     # 如果有结果可以直接改变的承诺，优先改变这些承诺，再做后续判断
-    # init_start_time = time_global.time()
-    # print("____change_state,args:bas_effect = ",bas_effect,"BAS_position = ",BAS_position,"player_commitments_index_status_time = ",player_commitments_index_status_time)
     if bas_effect:
-        # print("bas=true")
         # 初始化当前时间、备份当前承诺、改变当前承诺的状态
         cur_time = player_commitments_index_status_time[BAS_position][2]
         # 由于当前承诺状态改变而影响的承诺加入队列
         for infected_commitment_pr_index in dependent_graph[player_commitments_index_status_time[BAS_position][0]+1]:
             final_status_queue.append(infected_commitment_pr_index[1] - 1)
-            
-    
-    # else:
-    #     # print("bas=false")
-    #     cur_time = player_commitments_index_status_time[0][2]
-    #     if commitments[player_commitments_index_status_time[0][0]] == CommitmentStatus.ACT.value:
-    #         commitments[player_commitments_index_status_time[0][0]] = CommitmentStatus.EXP.value
-    #     elif commitments[player_commitments_index_status_time[0][0]] == CommitmentStatus.BAS.value:
-    #         commitments[player_commitments_index_status_time[0][0]] = CommitmentStatus.VIO.value
-    #     for infected_commitment_pr_index in dependent_graph[player_commitments_index_status_time[0][0]+1]:
-            # final_status_queue.append(infected_commitment_pr_index[1] - 1)
-            
-            
-    # init_end_time = time_global.time()
-    # change_state_while_start_time = time_global.time()
-    # print("final_status_queue = ",final_status_queue)
     
     
     while final_status_queue:
@@ -503,45 +393,8 @@ def change_state_bas(node,player_commitments_index_status_time,BAS_position,bas_
         if commitments[cur_C_index] in final_status_set:
             continue
         elif commitments[cur_C_index] == CommitmentStatus.ACT.value:
-            # 如果前提条件是空，原地判断能否到达满足态
-            # if not filter_condition.filter_prerequisits(Commitments[cur_C_index].Prerequisites):
-            #     # todo：直接模拟执行当前函数，看能否执行成功，执行成功就把当前节点的node_state改为最新的snap_shot_id
-            #     function_key = index_to_function_name[cur_C_index]
-            #     snap_shot_id = create_snapshot()
-            #     execute_result_snapshot = execute_and_save_snapshot(function_key,function_map[function_key]['caller'],function_map[function_key]['caller_private_key'],*function_map[function_key]['args'])
-            #     if execute_result_snapshot != False:
-            #         node.node_state = execute_result_snapshot
-            #         state_init_snap_shot_id = execute_result_snapshot
-            #         commitments[cur_C_index] = CommitmentStatus.SAT.value
-            #         continue
-            #     else:
-            #         continue
-                
-            #     # todo:原来的判断逻辑删掉？
-            #     # commitments[cur_C_index].p = True
-            #     commitments[cur_C_index] = CommitmentStatus.BAS.value
-            #     flag = get_state_change_flag(commitments,Commitments[cur_C_index].result_Prerequisites)
-            #     # flag == True 前提条件全部满足
-            #     # flag == False 前提条件不被满足
-            #     # flag == None 前提条件有可能被满足
-            #     if flag == True and Commitments[cur_C_index].result=='null':
-            #         # commitments[cur_C_index].r = True
-            #         commitments[cur_C_index] = CommitmentStatus.SAT.value
-            #         for infected_commitment_pr_index in dependent_graph[cur_C_index + 1]:
-            #             final_status_queue.append(infected_commitment_pr_index[1] - 1)
-            #     elif flag == False and Commitments[cur_C_index].result=='null':
-            #         # 结果有一个不被满足，状态变成VIO，更新当前时间
-            #         # commitments[cur_C_index].r = False
-            #         commitments[cur_C_index] = CommitmentStatus.VIO.value
-            #         for infected_commitment_pr_index in dependent_graph[cur_C_index + 1]:
-            #             final_status_queue.append(infected_commitment_pr_index[1] - 1)
-            #     elif flag == None:
-            #         pass
-            #     continue
-            
             flag = get_state_change_flag(commitments,filter_condition.filter_prerequisits(Commitments[cur_C_index].Prerequisites))
-            # if commitments == [3, 3, 3, 5, 4, 4, 4, 1, 2]: 
-            #     print("commitments = ",commitments,"flag =",flag )
+
             # todo:前提条件全部满足，并且模拟执行成功，变成就绪态后回滚
             if flag == True:
                 function_key = index_to_function_name[cur_C_index]
@@ -550,26 +403,10 @@ def change_state_bas(node,player_commitments_index_status_time,BAS_position,bas_
                 
                 if execute_result_snapshot != False:
                     commitments[cur_C_index] = CommitmentStatus.BAS.value
-                    # if node.commitments == [3,3,3,2,2,4]:
-                    #     player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                    #     player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                    #     print("node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
                     revert_to_snapshot(snap_shot_id)
-                    # if node.commitments == [3,3,3,2,2,4]:
-                    #     player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                    #     player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                    #     print("node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
                     continue
                 else:
-                    if node.commitments == [3,3,3,2,2,1]:
-                        player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                        player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                        print("exp node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
                     commitments[cur_C_index] = CommitmentStatus.EXP.value
-                    if node.commitments == [3,3,3,2,2,4]:
-                        player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                        player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                        print("node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
                     
                 # commitments[cur_C_index] = CommitmentStatus.BAS.value
                 # 判断能不能直接到达最终态，并考虑把受到影响的承诺加入队列
@@ -583,16 +420,7 @@ def change_state_bas(node,player_commitments_index_status_time,BAS_position,bas_
                 
             elif flag == False:
                 # 前提条件有一个不满足，变成过期态
-                # commitments[cur_C_index].p = False
-                if node.commitments == [3,3,3,2,2,1]:
-                    player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                    player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                    print("node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
                 commitments[cur_C_index] = CommitmentStatus.EXP.value
-                if node.commitments == [3,3,3,2,2,4]:
-                    player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                    player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                    print("node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
                 for infected_commitment_pr_index in dependent_graph[cur_C_index + 1]:
                     final_status_queue.append(infected_commitment_pr_index[1] - 1)
                     
@@ -677,65 +505,17 @@ def change_state_bas(node,player_commitments_index_status_time,BAS_position,bas_
                     revert_to_snapshot(snap_shot_id)
                 else:
                     commitments[i] = CommitmentStatus.EXP.value
-    # if node.commitments == [3,3,3,2,2,4]:
-    # player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-    # player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-    # print("final  node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
         
 
                 
-    # print("______change_state_end______ = ",node.commitments)
-
 
 def must_be_implemented(input_str):
     pattern = r'must\((.*?)\)'
     match = re.search(pattern, input_str)
     return match is not None
+    
+    
 
-# def cur_player_has_actions(node,player,cur_player_action_time):
-#     commitments = node.commitments
-    
-#     for i in range(len(commitments)):
-#         if commitments[i] in (CommitmentStatus.SAT.value,CommitmentStatus.EXP.value,CommitmentStatus.VIO.value):
-#             # print("continue","i = ",i)
-#             continue
-#         if Commitments[i].initiators[0] == player and commitments[i] == CommitmentStatus.ACT.value:
-#             player_commitments_index_status_time.append((i,commitments[i],Commitments[i].time))
-#         elif Commitments[i].initiators[0] == player and commitments[i] == CommitmentStatus.BAS.value:
-#             player_commitments_index_status_time.append((i,commitments[i],Commitments[i].time_vio))
-            
-#     return True
-
-def get_leaf_payoff(node):
-    # if node.player != 'leaf':
-    #     print("not leaf node")
-    #     return None
-    global player_map
-    global Commitments
-    global reversed_map
-    global init_balance
-    Commitments_len = len(Commitments)
-    payoff = [0,0]
-    # todo：收益直接查
-    # 回滚到当前叶子结点的状态，计算和根节点的收益之差
-    revert_to_snapshot(node.node_state)
-    player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-    player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-    payoff = [player1_leaf_node_balance,player2_leaf_node_balance]
-    # todo:原来的计算收益逻辑
-    # for i in range(Commitments_len):
-    #     if node.commitments[i] == CommitmentStatus.SAT.value:
-    #         if Commitments[i].initiators[0] == 'player1':
-    #             payoff[0] -= int(Commitments[i].Allpayoff[0])
-    #             payoff[1] += int(Commitments[i].Allpayoff[1])
-    #         elif Commitments[i].initiators[0] == 'player2':
-    #             payoff[1] -= int(Commitments[i].Allpayoff[1])
-    #             payoff[0] += int(Commitments[i].Allpayoff[0])
-                
-    node.payoff = payoff
-    
-    
-    
 # 返回当前节点玩家的孩子节点
 # 当前节点只能有一个玩家做动作
 # 只有结果事件中有真实动作的才会分裂成多个节点，否则直接改变至最终状态
@@ -783,60 +563,27 @@ def get_child_bas(node):
                 bas_effect = False
             break
     
-    # 老版本BAS_position 
-    # for index,status,time in player_commitments_index_status_time:
-    #     if commitments[index] == CommitmentStatus.BAS.value:
-    #         has_bas_status = True
-    #         flag = True
-    #         # 结果事件不为空时 表明有真实动作 此时bas_effect = True 否则直接原地修改状态
-    #         if Commitments[index].result != 'null':
-    #             if Commitments[index].result_Prerequisites == None:
-    #                 bas_effect = True
-    #                 break
-    #             flag = get_state_change_flag(commitments,Commitments[index].result_Prerequisites)
-    #             if flag:
-    #                 bas_effect = True
-    #                 break
-    #     BAS_position += 1
-    
     
     # 只要有BAS状态而且result中有真实动作，就要生成两个节点，这里少一个判断逻辑
     # change_state函数可能会返回none，代表当前节点没有孩子节点，因为它做动作会导致时间小于当前时间的另一个玩家的承诺过期
     # build_tree中，如果一个节点没有孩子节点而且没有到达最终态，则这个节点不应该存在
-    # create_and_change_state_start_time = time_global.time()
-    # print("bas_effect = ",bas_effect)
     if bas_effect:
         cur_time = player_commitments_index_status_time[BAS_position][2]
         sat_commitments = [e for e in commitments]
         sat_child_node = TreeNode(commitments=sat_commitments)
         sat_child_node.parent = node
-        # print("sat_child_node_____ = ",sat_child_node.commitments)
         # todo :执行函数，bas_position位置的函数，把snap_shot_id赋值给sat_child_node.node_state
-        # for key, value in function_map.items():
-        #     execute_and_save_snapshot(key, value['caller'], value['caller_private_key'], *value['args'])
         sat_function_key = index_to_function_name[player_commitments_index_status_time[BAS_position][0]]
         sat_snap_shot_id = execute_and_save_snapshot(sat_function_key,function_map[sat_function_key]['caller'],function_map[sat_function_key]['caller_private_key'],*function_map[sat_function_key]['args'])
-        if node.commitments == [3, 3, 5, 2, 2, 4]:
-            print("________node.state = ",node.node_state)
         # 模拟执行成功，把当前区块的状态记录在节点上，生成一个sat状态的节点
         if sat_snap_shot_id != False:
             sat_child_node.commitments[player_commitments_index_status_time[BAS_position][0]] = CommitmentStatus.SAT.value
             sat_child_node.node_state = sat_snap_shot_id
-            print("sat_child_node.state = ",sat_child_node.node_state)
-            print("parent node id = ",node.node_state)
             sat_child_node.parent = node
             
             change_state(node=sat_child_node,player_commitments_index_status_time=player_commitments_index_status_time,BAS_position=BAS_position,bas_effect=bas_effect)
-            if sat_child_node.commitments == [3, 3, 5, 3, 2, 4]:
-                    print("______[3, 3, 5, 3, 2, 4]________")
-                    print("parent node id = ",node.node_state)
-                    print("sat_child_node.commitments = ",sat_child_node.node_state)
-                    player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                    player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                    print("node = ",node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
             players = get_node_player(sat_child_node)
             players = list(players)
-            
             
             if len(players) == 0 or len(players)>2:
                 print("____len(players) == 0 or 2+____")
@@ -853,9 +600,7 @@ def get_child_bas(node):
         
         # 模拟执行失败，当前节点的区块状态继承父节点，生成一个vio状态的节点
         # else:
-            # print("___111___sat_child_node.node_state = ",sat_child_node.node_state)
             # todo :执行错误
-            # sat_child_node.node_state = sat_child_node.parent.node_state
             must_executed = must_be_implemented(Commitments[player_commitments_index_status_time[BAS_position][0]].result)
             if not must_executed:
                 vio_commitments = [e for e in commitments]
@@ -863,20 +608,7 @@ def get_child_bas(node):
                 vio_child_node.parent = node
                 vio_child_node.commitments[player_commitments_index_status_time[BAS_position][0]] = CommitmentStatus.VIO.value
                 vio_child_node.node_state = vio_child_node.parent.node_state
-                
-                if vio_child_node.commitments == [3, 3, 5, 5, 2, 4]:
-                    print("______[3, 3, 5, 5, 2, 4]________")
-                    print("parent node id = ",node.node_state)
-                    print("vio_child_node.state = ",vio_child_node.node_state)
-                    print("sat_child_node.state = ",sat_child_node.node_state)
-                    
-                    revert_to_snapshot(sat_child_node.node_state)
-                    # revert_to_snapshot(sat_child_node.node_state)
-                    revert_to_snapshot(vio_child_node.node_state)
-                    player1_leaf_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                    player2_leaf_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                    print("node = ",vio_child_node.commitments,"player1_leaf_node_balance = ",player1_leaf_node_balance,"player2_leaf_node_balance = ",player2_leaf_node_balance)
-                    
+                                    
                 change_state(node=vio_child_node,player_commitments_index_status_time=player_commitments_index_status_time,BAS_position=BAS_position,bas_effect=bas_effect)
                 players = get_node_player(vio_child_node)
                 players = list(players)
@@ -896,15 +628,10 @@ def get_child_bas(node):
 
 def change_parent(node,change_index,change_state):
     cur_node = node
-    # print("___change_parent start,node.commitments = ",node.commitments)
     while node.parent is not None:
-        # for i in node.children:
-        #     print("node.children = ",i.commitments)
+
         node = node.parent
-        # for i in node.children:
-        #     print("node.children = ",i.commitments)
-        #     if i == node:
-        #         raise Exception("i == node ",node.commitments)
+
         if get_state_change_flag(node.commitments,filter_condition.filter_prerequisits(Commitments[change_index].Prerequisites)):
             if change_state == CommitmentStatus.SAT.value:
                 node.commitments[change_index] = CommitmentStatus.BAS.value
@@ -912,7 +639,6 @@ def change_parent(node,change_index,change_state):
                 node.commitments[change_index] = CommitmentStatus.EXP.value
         else:
             break
-    # print("end cur_node = ",cur_node.commitments)
 
 
 def change_state(node,change_index):
@@ -980,16 +706,49 @@ def get_child(node):
             raise Exception("get child cur index is bas")
     # 记录当前的balance，看当前承诺的前提是否全部满足
     prerequisits_is_true = get_state_change_flag(commitments,filter_condition.filter_prerequisits(Commitments[change_index].Prerequisites))
-    player1_vio_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-    player2_vio_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
+    player1_vio_node_balance =  get_payoff(address_map[reversed_map['player1']],contract_list=contract_list,exchange_rate_list=exchange_rate_list) - init_balance['player1']
+    player2_vio_node_balance =  get_payoff(address_map[reversed_map['player2']],contract_list=contract_list,exchange_rate_list=exchange_rate_list) - init_balance['player2']
     
     if prerequisits_is_true:
         function_key = index_to_function_name[change_index]
+        pre_exe_snapshot_id = create_snapshot()
+        # print("function_map = ",function_map,"function_key = ",function_key)
         snap_shot_id = execute_and_save_snapshot(function_key,function_map[function_key]['caller'],function_map[function_key]['caller_private_key'],*function_map[function_key]['args'])
         # 执行成功，生成两个节点sat和vio，sat的balance是执行成功的balance，vio的balance是执行之前的balance
         # 当前节点的所有承诺都判断一次显式依赖是否满足，如果不满足，则将当前节点的承诺状态改为exp
         # 回溯祖先节点，对应位置的承诺状态改为bas，直到显式依赖不满足
         if snap_shot_id != False:
+            # 不是must，生成vio节点
+            must_executed = must_be_implemented(Commitments[change_index].result)
+            if not must_executed:
+                vio_commitments = [e for e in commitments]
+                vio_child_node = TreeNode(commitments=vio_commitments)
+                vio_child_node.parent = node
+                vio_child_node.commitments[change_index] = CommitmentStatus.VIO.value
+                vio_child_node.node_state = pre_exe_snapshot_id
+                vio_child_node.player = node.player
+                
+                vio_balance = [player1_vio_node_balance,player2_vio_node_balance]
+                vio_child_node.balance = vio_balance
+                change_state(node=vio_child_node,change_index=change_index)
+                
+                players = get_node_player(vio_child_node)
+                players = list(players)
+                if len(players) == 0 or len(players)>2:
+                    print("____len(players) == 0 or 2+____")
+                else:
+                    vio_child_node.player = players[0]
+                    if vio_child_node.player == 'leaf':
+                        vio_child_node.payoff = vio_child_node.balance
+                    if len(players) == 2:
+                        vio_child_node_other_player = TreeNode(commitments=vio_commitments)
+                        vio_child_node_other_player.player = players[1]
+                        vio_child_node_other_player.node_state = vio_child_node.parent.node_state
+                        vio_child_node_other_player.parent = node
+                        player_child_node_list.append(vio_child_node_other_player)
+                
+                player_child_node_list.append(vio_child_node) 
+                
         # if True:
             sat_commitments = [e for e in commitments]
             sat_child_node = TreeNode(commitments=sat_commitments)
@@ -1002,24 +761,19 @@ def get_child(node):
             players = get_node_player(sat_child_node)
             players = list(players)
             
-            player1_sat_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-            player2_sat_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
+            player1_sat_node_balance =  get_payoff(address_map[reversed_map['player1']],contract_list=contract_list,exchange_rate_list=exchange_rate_list) - init_balance['player1']
+            player2_sat_node_balance =  get_payoff(address_map[reversed_map['player2']],contract_list=contract_list,exchange_rate_list=exchange_rate_list) - init_balance['player2']
+            
             balance = [player1_sat_node_balance,player2_sat_node_balance]
             sat_child_node.balance = balance
-            # if sat_child_node.commitments == [3,3,3,3,5,3]:
-            #     raise Exception("vio_child_node.commitments == [3,3,3,3,5,3] balance =",vio_child_node.balance)
             
             if len(players) == 0 or len(players)>2:
                 print("____len(players) == 0 or 2+____")
             else:
                 sat_child_node.player = players[0]
                 if sat_child_node.player == 'leaf':
-                    # player1_sat_node_balance =  get_payoff(address_map[reversed_map['player1']]) - init_balance['player1']
-                    # player2_sat_node_balance =  get_payoff(address_map[reversed_map['player2']]) - init_balance['player2']
-                    # payoff = [player1_sat_node_balance,player2_sat_node_balance]
+                
                     sat_child_node.payoff = sat_child_node.balance
-                    print("sat_child_node.payoff =",sat_child_node)
-                    
                 if len(players) == 2:
                     sat_child_node_other_player = TreeNode(commitments=sat_commitments)
                     sat_child_node_other_player.player = players[1]
@@ -1028,42 +782,6 @@ def get_child(node):
                     player_child_node_list.append(sat_child_node_other_player)
 
             player_child_node_list.append(sat_child_node)
-            
-            # 不是must，生成vio节点
-            must_executed = must_be_implemented(Commitments[change_index].result)
-            if not must_executed:
-                vio_commitments = [e for e in commitments]
-                vio_child_node = TreeNode(commitments=vio_commitments)
-                vio_child_node.parent = node
-                vio_child_node.commitments[change_index] = CommitmentStatus.VIO.value
-                vio_child_node.node_state = node.node_state
-                vio_child_node.player = node.player
-                
-                vio_balance = [player1_vio_node_balance,player2_vio_node_balance]
-                vio_child_node.balance = vio_balance
-                # if vio_child_node.commitments == [3,3,3,3,5,1]:
-                #     raise Exception("vio_child_node.commitments == [3,3,3,3,5,1] balance =",vio_child_node.balance)
-                change_state(node=vio_child_node,change_index=change_index)
-                
-                players = get_node_player(vio_child_node)
-                players = list(players)
-                if len(players) == 0 or len(players)>2:
-                    print("____len(players) == 0 or 2+____")
-                else:
-                    vio_child_node.player = players[0]
-                    if vio_child_node.player == 'leaf':
-                        # vio_child_node.payoff = [player1_vio_node_balance,player2_vio_node_balance]
-                        vio_child_node.payoff = vio_child_node.balance
-                        # print("____vio_leaf_node_parent_balance = ",vio_child_node.parent.balance)
-                        # print("vio_child_node.payoff =",vio_child_node.payoff)
-                    if len(players) == 2:
-                        vio_child_node_other_player = TreeNode(commitments=vio_commitments)
-                        vio_child_node_other_player.player = players[1]
-                        vio_child_node_other_player.node_state = vio_child_node.parent.node_state
-                        vio_child_node_other_player.parent = node
-                        player_child_node_list.append(vio_child_node_other_player)
-                
-                player_child_node_list.append(vio_child_node) 
             
     # 执行失败，原地修改当前节点的承诺状态为exp
         else:
@@ -1074,13 +792,11 @@ def get_child(node):
             players = list(players)
             node.player = players[0]
             if node.player == 'leaf':
-                # node.payoff = [player1_vio_node_balance,player2_vio_node_balance]
                 node.payoff = node.balance
+                
                 cur_node = node.parent
                 update_tree(cur_node)
-                # while cur_node and all_chilren_has_payoff(cur_node):
-                #     update_sub_tree_max_payoff(cur_node)
-                #     cur_node = cur_node.parent
+
                 if node.parent == node:
                     raise Exception("EXP node.parent == node:")
                 return []
@@ -1136,7 +852,6 @@ def remove_non_children(node,max_payoff_index_list):
         value = children[cur_index]
         if index not in set(max_payoff_index_list):
             children.remove(value)
-            # eq_children.append(value)
         else:
             cur_index += 1
         index += 1
@@ -1149,16 +864,8 @@ def update_tree(node):
     cur_node = node
         
     while cur_node and all_chilren_has_payoff(cur_node):
-        # if cur_node.commitments == [3,3,3,1,1,1]:
-        #     print("____update_tree cur_node = [3,3,3,1,1,1] ",cur_node.commitments,"all_chilren_has_payoff = ",all_chilren_has_payoff(cur_node))
-        #     for child in cur_node.children:
-        #         print("____child = ",child.commitments,"payoff = ",child.payoff)
-            
         update_sub_tree_max_payoff(cur_node)
-        
         cur_node = cur_node.parent
-        # print('update_tree cur_node   =',cur_node.commitments,"payoff = ",cur_node.payoff)
-
 
 
 
@@ -1197,7 +904,6 @@ def update_sub_tree_max_payoff(node):
                 children[i].has_target = True
             node.has_target = True
     remove_non_children(node,max_payoff_index_list)
-    # print("node = ",node.commitments,"payoff = ",node.payoff)
     node.payoff = sub_EQ
 
 
@@ -1254,10 +960,6 @@ def postorder_traversal(root):
         Result_Stack.append(node)
         for child in node.children:
             Node_Stack.append(child)
-        # if node.commitments == [3,3,3,4,2,4]:
-        #     print("node.payoff = ",node.payoff,"node.commitments = ",node.commitments,"node.player = ",node.player,"node.children = ",node.children,"node.")
-            
-        #     raise Exception("[3,3,3,4,2,4] ________","node.payoff = ",node.payoff)
 
     while Result_Stack:
         cur_node = Result_Stack.pop()
@@ -1295,7 +997,6 @@ def build_tree(Commitments,build_tree_method):
     node_root.node_state = create_snapshot()
     
     node_root.init()
-    print("node_root.ID = ",node_root.ID,"commitments = ",node_root.commitments,"player = ",node_root.player)
     stack = list()
 
     if not node_root.children:
@@ -1306,25 +1007,14 @@ def build_tree(Commitments,build_tree_method):
     
     while stack:
         node = stack.pop()
-        
-        if node.parent and node.node_state != node.parent.node_state:
+        if node.parent:
             revert_to_snapshot(node.node_state)
-        
-        
+    
         children = get_child(node)
     
-        
         for child in children:
-            
-            # if child.commitments == [3,3,3,4,3,1]:
-            #     raise Exception("[3,3,3,4,3,1] ________")
-                    
-            # print("node.child = ",child.commitments)
             if node != child:
                 node.add_child(child)
-            
-            # if child == node:
-            #     raise Exception("EXP   _____node.child == node")
             if not child.player == 'leaf':
                 stack.append(child)
       
@@ -1360,9 +1050,9 @@ def check_commitments(Commitments,dependent_graph):
     for commitment_id,time_vio in dependent_dict.items():
         if Commitments[commitment_id-1].time < time_vio:
             raise Exception(f"Commitment {commitment_id}'s time is not valid, time > {time_vio}")
-    # print("check_commitments dependent_dict = ",dependent_dict)
 
     return True
+
 
 def get_obj_commitments(sat_num,Commitments):
     obj_commitments = []
@@ -1384,8 +1074,6 @@ def get_obj_commitments(sat_num,Commitments):
         return obj_commitments,final_payoff
 
 
-    
-    
 def parse_arguments():
     parser = argparse.ArgumentParser(description='Run the Flask app with optional file path argument.')
     parser.add_argument('-u', '--file_path', help='Path to the contract file to be processed.')
@@ -1402,13 +1090,11 @@ def extract_player_from_file(commitments_file_path):
         parts = first_line.strip().split(';')
         player_map[parts[0]] = 'player1'
         player_map[parts[1]] = 'player2'
-    print()
-    # print("player_map = ",player_map)
     return player_map
 
 
 if __name__ == '__main__':
-    
+    init_state_snap_shot = create_snapshot()
     args = parse_arguments()
     input_file = "/Users/lixin/subgameEQ/contract_dir/contract_solidity/commitments.txt"  # 输入文件
     output_file = "./output.txt"  # 输出文件
@@ -1416,39 +1102,94 @@ if __name__ == '__main__':
     file_path = args.file_path
     sat_number = args.number
     build_tree_method = args.method
-    player_map = extract_player_from_file(input_file)
+    player_map = extract_player_from_file(file_path)
     reversed_map = dict(zip(player_map.values(), player_map.keys()))
-    # print("player_map = ",player_map)
-    # print("reversed_map = ",reversed_map)
+
     commitments_data = parse_commitment_file(file_path, player_map)
     init_balance = {}
-    # print("function map = ",function_map)
-    # get_payoff()
-    # print("address_map = ",address_map)
+
     player1_address = address_map[reversed_map['player1']]
     player2_address = address_map[reversed_map['player2']]
-    init_balance['player1'] = get_payoff(player1_address)
-    init_balance['player2'] = get_payoff(player2_address)
-
+    # C8 contract_list
+    # contract_list = ["NFTXVaultUpgradeable_vault","ERC721","IERC20Upgradeable_rewardToken"]
+    # exchange_rate_list = [1,10**18,1]
+    
+    # C57 contract_list
+    # contract_list = ["CurveLPToken","Sett"]
+    # exchange_rate_list = [1,1]
+    # 有目标
+    # obj_commitments = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+    # 无目标
+    # obj_commitments = [3, 3, 3, 3, 3, 3, 3, 3, 3, 4]
+    
+    # BecToken contract_list
+    contract_list = ["BecToken"]
+    exchange_rate_list = [1]
+    obj_commitments = [3, 5, 3]
+    
+    # C5 contract_list
+    # contract_list = ["Vader"]
+    # exchange_rate_list = [1]
+    # obj_commitments = [5, 3, 3, 5, 5, 5, 3]
+    
+    # C10 contract_list
+    # contract_list = ["StakingToken"]
+    # exchange_rate_list = [1]
+    # obj_commitments = [3, 3, 3, 3]
+    
+    # Bancor
+    # contract_list = ["XBPToken"]
+    # exchange_rate_list = [1]
+    # obj_commitments = [3, 3, 3, 3]
+    
+    # DoppleToken
+    # contract_list = ["DoppleToken"]
+    # exchange_rate_list = [1]
+    # obj_commitments = [3, 3, 3, 3, 3]
+    
+    # Token
+    # contract_list = ["Token"]
+    # exchange_rate_list = [1]
+    # obj_commitments = [3, 3, 3, 3]
+    
+    # BEP20USDT
+    # contract_list = ["BEP20USDT"]
+    # exchange_rate_list = [1]
+    # obj_commitments = [3, 3, 3, 3, 3]
+    
+    # VirtualAssetExchange
+    # contract_list = ["VirtualAssetExchange"]
+    # exchange_rate_list = [1]
+    # obj_commitments = [3, 3]
+    
+    # player1:receiver player2:deployer
+    init_balance['player1'] = get_payoff(balance_owner=player1_address,contract_list=contract_list,exchange_rate_list=exchange_rate_list)
+    init_balance['player2'] = get_payoff(balance_owner=player2_address,contract_list=contract_list,exchange_rate_list=exchange_rate_list)
+    # print("player1_address = ",player1_address,"player2_address = ",player2_address)
+    # print("init_balance['player1'] = ",init_balance['player1'],"init_balance['player2'] = ",init_balance['player2'])
+    # raise Exception("init_balance['player1'] = ",init_balance['player1'],"init_balance['player2'] = ",init_balance['player2'])
     Commitments = get_commitments(commitments_data)
+    # raise Exception("Commitments = ",Commitments)
     dependent_graph = get_dependent_graph(Commitments)
+    # print("file_path = ",file_path)
     index_to_function_name = index_to_function_name(file_path)
+    # print("index_to_function_name = ",index_to_function_name)
+    # raise Exception("index_to_function_name = ",index_to_function_name)
     check_commitments(Commitments=Commitments,dependent_graph=dependent_graph)
-    # obj_commitments,payoff = get_obj_commitments(sat_num=sat_number,Commitments=Commitments)
     
-    obj_commitments = [3,3,3,3,3,3]
+    print("player1 start payoff = ",get_payoff(balance_owner=player1_address,contract_list=contract_list,exchange_rate_list=exchange_rate_list),"player2 start payoff = ",get_payoff(balance_owner=player2_address,contract_list=contract_list,exchange_rate_list=exchange_rate_list),"\n")
+    
+    # obj_commitments = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+    start = time.perf_counter()
     root = build_tree(Commitments,build_tree_method)
+    elapsed = time.perf_counter() - start
+    print(f"代码执行耗时：{elapsed:.6f} 秒")
     
-    # print("\n\n\n")
     postorder_traversal(root)
+    print("player1 final payoff = ",get_payoff(balance_owner=player1_address,contract_list=contract_list,exchange_rate_list=exchange_rate_list),"player2 final payoff = ",get_payoff(balance_owner=player2_address,contract_list=contract_list,exchange_rate_list=exchange_rate_list),"\n")
     
+    revert_to_snapshot(init_state_snap_shot)
     
-    
-    # print(root.commitments)
-    #find_EQ_trace(root)
-    # print_all_paths(root)
-
-
     def get_commitments_str(commitments):
         commitments_str = ""
         for commitment in commitments:

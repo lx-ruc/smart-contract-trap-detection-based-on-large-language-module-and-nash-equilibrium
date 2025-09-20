@@ -1,0 +1,6 @@
+deployer pause()
+deployer unpause()
+deployer approve(receiver,approve_value)
+deployer transfer(receiver,transfer_value)
+deployer batchTransfer(transfer_addresses,batchTransfer_value)
+receiver transferFrom(deployer,receiver,transferFrom_value)

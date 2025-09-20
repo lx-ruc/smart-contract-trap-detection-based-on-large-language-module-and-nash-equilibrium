@@ -1,0 +1,4 @@
+receiver Token.mint()
+deployer Token.approve(Token.approve_spender,Token.approve_amount)
+receiver Token.transferFrom(Token.transferFrom_sender,Token.transferFrom_recipient,Token.transferFrom_amount)
+deployer Token.transfer(Token.transfer_recipient,Token.transfer_amount)

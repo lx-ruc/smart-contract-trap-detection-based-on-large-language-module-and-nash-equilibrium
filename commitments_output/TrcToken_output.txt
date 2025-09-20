@@ -1,0 +1,8 @@
+deployer;receiver;upgrade_require();upgrade(upgrade_token)|;0 1;deployer_upgrade_payoff receiver_upgrade_payoff
+deployer;receiver;1:sat and approve_require();approve(approve_spender,approve_value)|;1 2;deployer_approve_payoff receiver_approve_payoff
+receiver;deployer;1:sat and 2:sat and transferFrom_require();transferFrom(transferFrom_sender,transferFrom_to,transferFrom_value)|;2 3;deployer_transferFrom_payoff receiver_transferFrom_payoff
+deployer;receiver;1:sat and acquire_require();acquire(acquire_token)|;3 4;deployer_acquire_payoff receiver_acquire_payoff
+deployer;receiver;1:sat and allowance_require();allowance(allowance_owner,allowance_spender)|;4 5;deployer_allowance_payoff receiver_allowance_payoff
+deployer;receiver;1:sat and balanceOf_require();balanceOf(balanceOf_account)|;5 6;deployer_balanceOf_payoff receiver_balanceOf_payoff
+deployer;receiver;1:sat and totalSupply_require();totalSupply(totalSupply_value)|;6 7;deployer_totalSupply_payoff receiver_totalSupply_payoff
+receiver;deployer;1:sat and 3:sat and transfer_require();transfer(transfer_to,transfer_value)|;7 8;deployer_transfer_payoff receiver_transfer_payoff

@@ -1,0 +1,4 @@
+deployer;receiver;approve_require();approve(receiver,approve_value)|;0 1;deployer_approve_payoff receiver_approve_payoff
+deployer;receiver;1:sat transfer_require();transfer(receiver,transfer_value)|;1 2;deployer_transfer_payoff receiver_transfer_payoff
+deployer;receiver;2:sat and batchTransfer_require();batchTransfer(batchTransfer_receivers,batchTransfer_value)|;2 3;deployer_batchTransfer_payoff receiver_batchTransfer_payoff
+receiver;deployer;1:sat and transferFrom_require();transferFrom(deployer,receiver,transfer_value)|;3 4;deployer_transferFrom_payoff receiver_transferFrom_payoff

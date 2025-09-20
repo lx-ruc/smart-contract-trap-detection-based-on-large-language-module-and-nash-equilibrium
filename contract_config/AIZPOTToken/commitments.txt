@@ -1,0 +1,6 @@
+deployer;receiver;enableTrading_require();enableTrading(enableTrading_blockToUnlockLiquidity)|;0 1;0 0
+deployer;receiver;addLiquidity_require();addLiquidity(addLiquidity_blockToUnlockLiquidity)|;1 2;0 0
+deployer;receiver;extendLiquidityLock_require();extendLiquidityLock(extendLiquidityLock_blockToUnlockLiquidity)|;2 3;0 0
+receiver;deployer;transfer_require();transfer(transfer_to,transfer_value)|;4 5;transfer_value transfer_value
+receiver;deployer;receive_require();receive(receive_value)|;5 6;0 0
+deployer;receiver;removeLiquidity_require();removeLiquidity()|;6 7;0 0

@@ -1,0 +1,4 @@
+deployer;receiver;XBPToken.issue_require();XBPToken.issue(XBPToken.issue_to,XBPToken.issue_amount)|;0 1;deployer_XBPToken.issue_payoff receiver_XBPToken.issue_payoff
+deployer;receiver;1:sat and XBPToken.approve_require();XBPToken.approve(XBPToken.approve_spender,XBPToken.approve_value)|;1 2;deployer_XBPToken.approve_payoff receiver_XBPToken.approve_payoff
+deployer;receiver;1:sat and XBPToken.transfer_require();XBPToken.transfer(XBPToken.transfer_to,XBPToken.transfer_value)|;2 3;deployer_XBPToken.transfer_payoff receiver_XBPToken.transfer_payoff
+receiver;deployer;2:sat and XBPToken.transferFrom_require();XBPToken.transferFrom(XBPToken.transferFrom_from,XBPToken.transferFrom_to,XBPToken.transferFrom_value)|;3 4;receiver_XBPToken.transferFrom_payoff deployer_XBPToken.transferFrom_payoff

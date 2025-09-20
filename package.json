@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@openzeppelin/contracts": "^5.1.0",
     "element-ui": "^2.15.14"
   },
   "devDependencies": {

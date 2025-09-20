@@ -1,0 +1,1 @@
+# 当deployer设置的DoppleToken.setReleaseBlock_startReleaseBlock和DoppleToken.setReleaseBlock_endReleaseBlock间隔过大时，receiver无法转出自己的资产

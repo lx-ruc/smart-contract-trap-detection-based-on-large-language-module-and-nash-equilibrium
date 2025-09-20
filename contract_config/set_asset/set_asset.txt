@@ -1,0 +1,5 @@
+deployer;receiver;setAsset_require();setAsset_payable(setAsset_assetName,setAsset_forSale);0 1
+receiver;deployer;1:sat and purchaseAsset_require();purchaseAsset_payable(purchaseAsset_assetName);1 2
+
+
+

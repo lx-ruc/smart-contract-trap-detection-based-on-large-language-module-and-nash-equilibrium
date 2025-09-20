@@ -1,0 +1,6 @@
+deployer enableTrading(enableTrading_blockToUnlockLiquidity)
+deployer addLiquidity_payable(addLiquidity_blockToUnlockLiquidity)
+deployer extendLiquidityLock(extendLiquidityLock_blockToUnlockLiquidity)
+deployer removeLiquidity()
+receiver transfer(transfer_to,transfer_value)
+receiver receive_payable(receive_value)

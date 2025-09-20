@@ -1,0 +1,6 @@
+deployer approve(approve_spender, approve_value)
+receiver transferFrom(transferFrom_from, transferFrom_to, transferFrom_value)
+receiver transfer(transfer_to, transfer_value)
+deployer totalSupply()
+deployer balanceOf(balanceOf_owner)
+deployer allowance(allowance_owner, allowance_spender)

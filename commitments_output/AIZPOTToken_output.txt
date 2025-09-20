@@ -1,0 +1,5 @@
+deployer;receiver;enableTrading_require();enableTrading(enableTrading_blockToUnlockLiquidity)|;0 1;deployer_enableTrading_payoff receiver_enableTrading_payoff
+deployer;receiver;1:sat and addLiquidity_require();addLiquidity_payable(addLiquidity_blockToUnlockLiquidity)|;1 2;deployer_addLiquidity_payoff receiver_addLiquidity_payoff
+receiver;deployer;1:sat and receive_require();receive_payable(receive_value)|;3 4;deployer_receive_payoff receiver_receive_payoff
+receiver;deployer;1:sat and 2:sat and transfer_require();transfer(transfer_to,transfer_value)|;4 5;deployer_transfer_payoff receiver_transfer_payoff
+deployer;receiver;1:sat and 2:sat and 3:sat and removeLiquidity_require();removeLiquidity()|;5 6;deployer_removeLiquidity_payoff receiver_removeLiquidity_payoff

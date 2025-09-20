@@ -1,0 +1,2 @@
+deployer setAsset_payable(setAsset_assetName,setAsset_forSale)
+receiver purchaseAsset_payable(purchaseAsset_assetName)

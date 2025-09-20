@@ -1,0 +1,4 @@
+deployer TestToken.transfer(receiver, TestToken.transfer_amount)
+deployer Multicall.approveToken(deployer, receiver, Multicall.approveToken_amount)
+deployer Multicall.withdrawToken(deployer)
+deployer Multicall.multicallWithoutCheck(Multicall.multicallWithoutCheck_calls)

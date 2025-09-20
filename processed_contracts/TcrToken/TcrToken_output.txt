@@ -1,0 +1,11 @@
+deployer;receiver;approve_require();approve(approve_spender,approve_amount)|;0 1;deployer_approve_payoff receiver_approve_payoff
+deployer;receiver;permit_require();permit(permit_user,permit_spender,permit_value,permit_deadline,permit_v,permit_r,permit_s)|;1 2;deployer_permit_payoff receiver_permit_payoff
+receiver;deployer;allowance_require();allowance(allowance_account,allowance_spender)|;2 3;deployer_allowance_payoff receiver_allowance_payoff
+receiver;deployer;balanceOf_require();balanceOf(balanceOf_account)|;3 4;deployer_balanceOf_payoff receiver_balanceOf_payoff
+receiver;deployer;1:sat and 2:sat and bulkTransferFrom_require();bulkTransferFrom(bulkTransferFrom_from,bulkTransferFrom_to,bulkTransferFrom_amount)|;5 6;deployer_bulkTransferFrom_payoff receiver_bulkTransferFrom_payoff
+receiver;deployer;burnBlackFunds_require();burnBlackFunds(burnBlackFunds_from,burnBlackFunds_amount)|;7 8;deployer_burnBlackFunds_payoff receiver_burnBlackFunds_payoff
+receiver;deployer;1:sat and 2:sat and burnFrom_require();burnFrom(burnFrom_from,burnFrom_amount)|;8 9;deployer_burnFrom_payoff receiver_burnFrom_payoff
+receiver;deployer;mint_require();mint(mint_to,mint_amount)|;9 10;deployer_mint_payoff receiver_mint_payoff
+receiver;deployer;totalSupply_require();totalSupply()|;10 11;deployer_totalSupply_payoff receiver_totalSupply_payoff
+receiver;deployer;transfer_require();transfer(transfer_to,transfer_amount)|;11 12;deployer_transfer_payoff receiver_transfer_payoff
+receiver;deployer;1:sat and 2:sat and transferFrom_require();transferFrom(transferFrom_from,transferFrom_to,transferFrom_amount)|;12 13;deployer_transferFrom_payoff receiver_transferFrom_payoff

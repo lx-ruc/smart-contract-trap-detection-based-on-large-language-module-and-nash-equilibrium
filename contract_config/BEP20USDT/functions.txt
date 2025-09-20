@@ -1,0 +1,5 @@
+deployer BEP20USDT.mint(BEP20USDT.mint_amount)
+deployer BEP20USDT.approve(BEP20USDT.approve_spender,BEP20USDT.approve_amount)
+receiver BEP20USDT.transferFrom(BEP20USDT.transferFrom_sender,BEP20USDT.transferFrom_recipient,BEP20USDT.transferFrom_amount)
+deployer BEP20USDT.transfer(BEP20USDT.transfer_recipient,BEP20USDT.transfer_amount)
+deployer BEP20USDT.burn(BEP20USDT.burn_amount)

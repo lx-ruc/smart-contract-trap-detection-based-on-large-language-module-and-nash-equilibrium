@@ -1,0 +1,7 @@
+deployer upgrade(upgrade_token)
+deployer approve(approve_spender,approve_value)
+deployer acquire(acquire_token)
+deployer allowance(allowance_owner,allowance_spender)
+deployer totalSupply(totalSupply_value)
+receiver transfer(transfer_to,transfer_value)
+receiver transferFrom(transferFrom_sender,transferFrom_to,transferFrom_value)

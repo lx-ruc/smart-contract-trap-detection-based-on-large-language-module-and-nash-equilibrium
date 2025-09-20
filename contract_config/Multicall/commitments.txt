@@ -1,0 +1,4 @@
+deployer;receiver;TestToken.transfer_require();TestToken.transfer(receiver, TestToken.transfer_amount)|;0 1;deployer_TestToken.transfer_payoff receiver_TestToken.transfer_payoff
+deployer;receiver;Multicall.approveToken_require();Multicall.approveToken(deployer, receiver, Multicall.approveToken_amount)|;1 2;deployer_Multicall.approveToken_payoff receiver_Multicall.approveToken_payoff
+deployer;receiver;Multicall.withdrawToken_require();Multicall.withdrawToken(deployer)|;2 3;deployer_Multicall.withdrawToken_payoff receiver_Multicall.withdrawToken_payoff
+deployer;receiver;Multicall.multicallWithoutCheck_require();Multicall.multicallWithoutCheck(Multicall.multicallWithoutCheck_calls)|;3 4;deployer_Multicall.multicallWithoutCheck_payoff receiver_Multicall.multicallWithoutCheck_payoff
